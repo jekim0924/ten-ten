@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>♥ W E D D I N G ♥ 체크리스트 & 월급 기록장</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SheetJS (Excel .xlsx / .csv Import & Export) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <!-- Pretendard & Playfair Display Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            ivory: '#FAF8F5',
+            sand: '#F2EFE9',
+            champagne: '#E6DFD3',
+            rose: {
+              50: '#FDF6F6',
+              100: '#FCE9EB',
+              200: '#F8D3D7',
+              500: '#C86D76',
+              600: '#B55861',
+              700: '#98444D',
+            },
+            sage: {
+              50: '#F2F7F3',
+              100: '#E1ECE3',
+              500: '#588157',
+              600: '#3A5A40',
+              700: '#2D4732',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(248, 211, 215, 0.35), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(224, 242, 254, 0.42), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(254, 243, 199, 0.28), transparent 40%),
+        linear-gradient(180deg, #F5F2EC 0%, #FAF8F5 45%, #EFECE5 100%);
+      background-attachment: fixed;
+      color: #1C1917;
+      font-family: 'Pretendard', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .luxury-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(253, 251, 248, 0.92) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      outline: 1px solid rgba(214, 207, 194, 0.65);
+      box-shadow:
+        0 2px 4px rgba(28, 25, 23, 0.03),
+        0 14px 34px -14px rgba(28, 25, 23, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), outline-color 0.25s ease;
+    }
+    .luxury-card-dark {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(200, 109, 118, 0.28), transparent 52%),
+        linear-gradient(145deg, #322D2A 0%, #1C1917 55%, #0D0B0A 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 18px 40px -14px rgba(12, 10, 9, 0.55),
+        0 4px 12px -4px rgba(12, 10, 9, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .luxury-card-dark:hover {
+      box-shadow:
+        0 24px 48px -14px rgba(12, 10, 9, 0.62),
+        0 6px 16px -4px rgba(200, 109, 118, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .item-card-3d {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
+      border: 1px solid rgba(226, 219, 207, 0.9);
+      box-shadow:
+        0 2px 3px rgba(28, 25, 23, 0.03),
+        0 8px 18px -10px rgba(28, 25, 23, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+    }
+    .item-card-3d:hover {
+      border-color: #CFC6B6;
+      box-shadow:
+        0 4px 8px rgba(28, 25, 23, 0.05),
+        0 16px 30px -12px rgba(28, 25, 23, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      transform: translateY(-2px);
+    }
+    .btn-3d-dark {
+      background: linear-gradient(180deg, #3F3935 0%, #1C1917 100%);
+      border: 1px solid #0C0A09;
+      box-shadow:
+        0 4px 10px -2px rgba(28, 25, 23, 0.35),
+        0 2px 0 rgba(12, 10, 9, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+    .btn-3d-dark:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow:
+        0 8px 16px -4px rgba(28, 25, 23, 0.38),
+        0 3px 0 rgba(12, 10, 9, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .btn-3d-dark:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 3px rgba(28, 25, 23, 0.3);
+    }
+    .btn-3d-light {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F0E8 100%);
+      border: 1px solid #DDD4C4;
+      box-shadow:
+        0 2px 5px rgba(28, 25, 23, 0.06),
+        0 2px 0 #E0D8CA,
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .btn-3d-light:hover {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EDE7DC 100%);
+      transform: translateY(-1px);
+      box-shadow:
+        0 6px 12px -4px rgba(28, 25, 23, 0.12),
+        0 2px 0 #D6CEBE,
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .btn-3d-light:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.08);
+    }
+    /* Shimmer animation for progress bars */
+    .progress-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .progress-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+      transform: translateX(-100%);
+      animation: shimmerMove 2.8s infinite ease-in-out;
+    }
+    @keyframes shimmerMove {
+      0% { transform: translateX(-100%); }
+      55%, 100% { transform: translateX(100%); }
+    }
+    /* Bar chart rise animation */
+    @keyframes barGrowUp {
+      from { transform: scaleY(0.15); opacity: 0.4; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+    .bar-3d {
+      transform-origin: bottom center;
+      animation: barGrowUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      box-shadow:
+        inset -2px 0 6px rgba(0, 0, 0, 0.12),
+        inset 2px 0 4px rgba(255, 255, 255, 0.28),
+        0 6px 14px -4px rgba(28, 25, 23, 0.22);
+    }
+    /* Heartbeat micro-motion */
+    @keyframes softBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+    .heart-beat {
+      display: inline-block;
+      animation: softBeat 2.4s ease-in-out infinite;
+    }
+    /* Workspace / panel fade-up entrance */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2EFE9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6CFC2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8AFA0;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-white/70 shadow-[0_6px_24px_-12px_rgba(28,25,23,0.16)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col gap-3">
+      <!-- Top Row: Brand, D-Day (Always visible on Mobile), Primary Workspace Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div>
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <span class="text-rose-500 text-sm sm:text-base heart-beat">♥</span>
+              <h1 class="font-serif text-base sm:text-xl font-bold tracking-widest text-stone-900">
+                W E D D I N G
+              </h1>
+              <span class="text-rose-500 text-sm sm:text-base heart-beat">♥</span>
+            </div>
+            <p id="headerSubtitle" class="text-[11px] text-stone-500 mt-0.5 truncate">
+              단계별 결혼 준비 할 일 체크 · 잔금 일정 관리 · 구글 시트 연동
+            </p>
+          </div>
+        </div>
+
+        <!-- Always Visible D-Day Badge -->
+        <div class="flex items-center gap-2 bg-ivory border border-champagne rounded-xl px-2.5 py-1.5 shadow-2xs shrink-0">
+          <label for="weddingDateInput" class="text-[11px] font-semibold text-stone-500">예식일</label>
+          <input
+            type="date"
+            id="weddingDateInput"
+            value="2027-03-27"
+            class="text-xs font-bold text-stone-800 bg-transparent border-none focus:outline-none cursor-pointer w-[112px] sm:w-auto"
+          />
+          <span id="ddayBadge" class="text-[11px] font-extrabold bg-rose-500 text-white px-2 py-0.5 rounded-lg tabular-nums shadow-2xs">
+            D-Day
+          </span>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Workspace Tabs + Contextual Action Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Main Workspace Switcher -->
+        <div class="inline-flex p-1 bg-sand/90 border border-champagne rounded-2xl w-full sm:w-auto">
+          <button
+            type="button"
+            id="wsBtn-wedding"
+            onclick="switchWorkspace('wedding')"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-white text-stone-900 shadow-xs"
+          >
+            <span>💍 웨딩 준비</span>
+          </button>
+          <button
+            type="button"
+            id="wsBtn-salary"
+            onclick="switchWorkspace('salary')"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-stone-600 hover:text-stone-900"
+          >
+            <span>💰 월급 기록장</span>
+          </button>
+        </div>
+
+        <!-- Wedding Action Buttons -->
+        <div id="weddingHeaderActions" class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <button
+            type="button"
+            onclick="openItemModal()"
+            class="flex-1 sm:flex-none btn-3d-dark inline-flex items-center justify-center gap-1.5 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>새 항목 추가</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openExcelImportModal()"
+            class="btn-3d-light inline-flex items-center justify-center gap-1.5 text-stone-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition cursor-pointer"
+            title="엑셀(.xlsx / .csv) 불러오기"
+          >
+            <span>엑셀 불러오기</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="exportToExcel()"
+            class="btn-3d-light inline-flex items-center justify-center gap-1.5 text-stone-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition cursor-pointer"
+            title="웨딩 체크리스트 엑셀 저장"
+          >
+            <span>엑셀 저장</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openConfirmModal('reset')"
+            class="btn-3d-light inline-flex items-center justify-center gap-1.5 text-stone-500 hover:text-rose-600 text-xs sm:text-sm font-semibold px-2.5 py-2 rounded-xl transition cursor-pointer"
+            title="원본 데이터 초기화"
+          >
+            <span class="hidden sm:inline">초기화</span>
+            <span class="sm:hidden">↺</span>
+          </button>
+        </div>
+
+        <!-- Salary Action Buttons -->
+        <div id="salaryHeaderActions" class="hidden flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <button
+            type="button"
+            onclick="openSalaryEditModal(selectedSalaryYear, new Date().getMonth() + 1)"
+            class="flex-1 sm:flex-none btn-3d-dark inline-flex items-center justify-center gap-1.5 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition cursor-pointer"
+          >
+            <span>+ 월급 입력</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openBonusModal(selectedSalaryYear)"
+            class="inline-flex items-center justify-center gap-1.5 bg-gradient-to-b from-amber-300 to-amber-400 hover:from-amber-400 hover:to-amber-500 text-stone-900 border border-amber-400 text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl shadow-xs transition cursor-pointer"
+          >
+            <span>🎁 연말 성과급</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openAddYearModal()"
+            class="btn-3d-light inline-flex items-center justify-center gap-1.5 text-stone-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition cursor-pointer"
+          >
+            <span>+ 연도 추가</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="exportSalaryToExcel()"
+            class="btn-3d-light inline-flex items-center justify-center gap-1.5 text-stone-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition cursor-pointer"
+          >
+            <span>엑셀 저장</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- WORKSPACE 1: WEDDING CHECKLIST & BUDGET                             -->
+    <!-- =================================================================== -->
+    <div id="weddingWorkspace" class="space-y-6">
+
+      <!-- 0. Overall Progress & 4-Stage Quick Jump -->
+      <section class="luxury-card rounded-3xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-stone-900 text-white text-xs font-extrabold shadow-xs">✓</span>
+            <h2 class="text-sm sm:text-base font-extrabold text-stone-900">결혼식 준비 체크리스트 진행률</h2>
+            <span id="prepProgressPercent" class="text-xs font-extrabold bg-rose-50 text-rose-600 border border-rose-200 px-2.5 py-0.5 rounded-full tabular-nums">0%</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-stone-500">
+            <span id="prepMainItemStats">주요 항목: 0 / 0 완료</span>
+            <span class="text-stone-300">|</span>
+            <span id="prepSubTaskStats">세부 할 일: 0 / 0 완료</span>
+          </div>
+        </div>
+        <div class="w-full bg-sand rounded-full h-3 overflow-hidden shadow-inner">
+          <div id="prepProgressBar" class="progress-shimmer bg-gradient-to-r from-rose-500 via-rose-400 to-amber-300 h-3 rounded-full transition-all duration-700" style="width: 0%"></div>
+        </div>
+        <div id="stageQuickJumpGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 pt-1">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- 1. Budget Summary Cards (Clickable) -->
+      <section id="budgetSummaryGrid" aria-label="예산 요약" class="grid grid-cols-2 sm:grid-cols-[1.45fr_1fr_1fr_1fr_1fr] gap-3">
+        <!-- Net Expense -->
+        <div
+          role="button"
+          tabindex="0"
+          onclick="openSummaryDetailModal('net')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSummaryDetailModal('net');}"
+          class="group col-span-2 sm:col-span-1 luxury-card-dark text-white rounded-3xl p-4 sm:p-5 flex flex-col justify-between min-w-0 cursor-pointer transition hover:-translate-y-0.5 active:scale-[0.99]"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-[11px] sm:text-xs font-semibold text-stone-300 tracking-tight truncate flex items-center gap-1">
+                실질 순 지출액
+                <svg class="w-3 h-3 opacity-75 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+              </span>
+              <span id="paidPercentBadge" class="text-[10px] font-bold bg-white/15 px-2 py-0.5 rounded-full shrink-0">납부 0%</span>
+            </div>
+            <p id="summaryNetExpense" class="text-xl sm:text-lg md:text-2xl font-extrabold tabular-nums mt-2 tracking-tight whitespace-nowrap">0원</p>
+          </div>
+          <div class="mt-3">
+            <div class="w-full bg-white/15 rounded-full h-1.5 overflow-hidden">
+              <div id="paidProgressBar" class="progress-shimmer bg-gradient-to-r from-rose-400 to-amber-300 h-1.5 rounded-full transition-all duration-700" style="width: 0%"></div>
+            </div>
+            <p class="text-[10px] text-stone-400 mt-1.5 truncate">클릭해서 산출 상세 보기 · 수익 차감</p>
+          </div>
+        </div>
+
+        <!-- Total Expense -->
+        <div
+          role="button"
+          tabindex="0"
+          onclick="openSummaryDetailModal('expense')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSummaryDetailModal('expense');}"
+          class="group luxury-card hover:border-rose-300 rounded-3xl p-4 flex flex-col justify-between min-w-0 cursor-pointer transition hover:-translate-y-0.5"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-stone-500 group-hover:text-stone-900 truncate">총 예상 지출 ›</span>
+              <span id="expenseCountBadge" class="text-[10px] font-bold bg-sand text-stone-600 px-1.5 py-0.5 rounded-full shrink-0">0건</span>
+            </div>
+            <p id="summaryTotalExpense" class="text-base sm:text-lg font-extrabold text-stone-900 tabular-nums mt-2 tracking-tight whitespace-nowrap">0원</p>
+          </div>
+          <p id="summaryUnpricedNote" class="text-[10px] text-stone-400 mt-2 truncate">미정(0원) 항목 포함</p>
+        </div>
+
+        <!-- Total Income -->
+        <div
+          role="button"
+          tabindex="0"
+          onclick="openSummaryDetailModal('income')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSummaryDetailModal('income');}"
+          class="group luxury-card hover:border-sage-500/60 rounded-3xl p-4 flex flex-col justify-between min-w-0 cursor-pointer transition hover:-translate-y-0.5"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-stone-500 group-hover:text-sage-700 truncate">총 수익 (환급) ›</span>
+              <span id="incomeCountBadge" class="text-[10px] font-bold bg-sage-50 text-sage-700 px-1.5 py-0.5 rounded-full shrink-0">0건</span>
+            </div>
+            <p id="summaryTotalIncome" class="text-base sm:text-lg font-extrabold text-sage-600 tabular-nums mt-2 tracking-tight whitespace-nowrap">0원</p>
+          </div>
+          <p id="summaryIncomeBreakdown" class="text-[10px] text-stone-400 mt-2 truncate">완료 0원 · 예정 0원</p>
+        </div>
+
+        <!-- Paid So Far -->
+        <div
+          role="button"
+          tabindex="0"
+          onclick="openSummaryDetailModal('paid')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSummaryDetailModal('paid');}"
+          class="group luxury-card hover:border-stone-400 rounded-3xl p-4 flex flex-col justify-between min-w-0 cursor-pointer transition hover:-translate-y-0.5"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-stone-500 group-hover:text-stone-900 truncate">납부 완료 금액 ›</span>
+              <span class="text-[10px] font-bold bg-sage-50 text-sage-700 px-1.5 py-0.5 rounded-full shrink-0">기납부</span>
+            </div>
+            <p id="summaryPaidAmount" class="text-base sm:text-lg font-extrabold text-stone-900 tabular-nums mt-2 tracking-tight whitespace-nowrap">0원</p>
+          </div>
+          <p id="summaryPaidBreakdown" class="text-[10px] text-stone-400 mt-2 truncate">완납 0원 + 계약·중도 0원</p>
+        </div>
+
+        <!-- Remaining Balance -->
+        <div
+          role="button"
+          tabindex="0"
+          onclick="openSummaryDetailModal('remaining')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSummaryDetailModal('remaining');}"
+          class="group luxury-card hover:border-amber-400 rounded-3xl p-4 flex flex-col justify-between min-w-0 cursor-pointer transition hover:-translate-y-0.5"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-stone-500 group-hover:text-amber-800 truncate">남은 결제 잔금 ›</span>
+              <span id="unpaidCountBadge" class="text-[10px] font-bold bg-amber-50 text-amber-800 px-1.5 py-0.5 rounded-full shrink-0">미완 0건</span>
+            </div>
+            <p id="summaryRemainingAmount" class="text-base sm:text-lg font-extrabold text-amber-700 tabular-nums mt-2 tracking-tight whitespace-nowrap">0원</p>
+          </div>
+          <p id="summaryRemainingBreakdown" class="text-[10px] text-stone-500 mt-2 truncate">현금 0원 · 카드/기타 0원</p>
+        </div>
+      </section>
+
+      <!-- View Mode Navigation Tabs -->
+      <section class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex p-1 bg-sand/90 border border-champagne rounded-2xl w-full sm:w-auto">
+          <button
+            type="button"
+            id="tabBtn-checklist"
+            onclick="switchViewTab('checklist')"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-stone-900 shadow-xs"
+          >
+            <span>📋 단계별 준비 체크리스트</span>
+          </button>
+          <button
+            type="button"
+            id="tabBtn-timeline"
+            onclick="switchViewTab('timeline')"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-stone-600 hover:text-stone-900"
+          >
+            <span>🗓️ 잔금 · 일정 타임라인</span>
+          </button>
+        </div>
+        <p id="viewTabHelperText" class="text-xs text-stone-500">
+          상단 예산 카드를 클릭하면 포함된 세부 항목과 금액 내역을 확인할 수 있습니다.
+        </p>
+      </section>
+
+      <!-- 2. Category Breakdown & Filters -->
+      <section class="luxury-card rounded-3xl p-4 sm:p-5 space-y-4">
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-stone-400">카테고리별 지출 현황 & 필터</h2>
+            <span id="filteredResultCount" class="text-xs font-semibold text-stone-500">총 0개 항목</span>
+          </div>
+          <div id="categoryFilterBar" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="pt-3 border-t border-sand flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="업체명, 소분류, 메모 내용 검색..."
+              class="w-full pl-10 pr-8 py-2 text-sm bg-ivory border border-champagne rounded-xl focus:outline-none focus:border-rose-400 focus:bg-white transition"
+            />
+            <button
+              type="button"
+              id="clearSearchBtn"
+              onclick="clearSearch()"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 p-1 cursor-pointer"
+            >✕</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="statusFilter" class="text-xs sm:text-sm bg-ivory border border-champagne text-stone-700 font-semibold rounded-xl px-3 py-2 focus:outline-none focus:border-rose-400 cursor-pointer">
+              <option value="all">결제상태: 전체</option>
+              <option value="unpaid">미완료 (예정)만</option>
+              <option value="paid">결제완료만</option>
+            </select>
+            <select id="typeFilter" class="text-xs sm:text-sm bg-ivory border border-champagne text-stone-700 font-semibold rounded-xl px-3 py-2 focus:outline-none focus:border-rose-400 cursor-pointer">
+              <option value="all">구분: 전체</option>
+              <option value="지출">지출만 보기</option>
+              <option value="수익">수익(환급)만</option>
+            </select>
+            <select id="methodFilter" class="text-xs sm:text-sm bg-ivory border border-champagne text-stone-700 font-semibold rounded-xl px-3 py-2 focus:outline-none focus:border-rose-400 cursor-pointer">
+              <option value="all">결제수단: 전체</option>
+              <option value="현금">현금</option>
+              <option value="카드">카드</option>
+              <option value="기타">기타/미정</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3A. Checklist View -->
+      <section id="checklistViewContainer" class="space-y-5"></section>
+
+      <!-- 3B. Timeline View -->
+      <section id="timelineViewContainer" class="hidden space-y-4"></section>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden luxury-card rounded-3xl p-12 text-center">
+        <div class="w-12 h-12 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center mx-auto mb-3 text-xl">♥</div>
+        <h3 class="text-base font-bold text-stone-700">조건에 맞는 항목이 없습니다</h3>
+        <p class="text-sm text-stone-500 mt-1">검색어나 필터를 초기화하거나 새로운 웨딩 항목을 추가해 보세요.</p>
+        <button type="button" onclick="resetFilters()" class="mt-4 btn-3d-light text-stone-700 text-sm font-semibold px-4 py-2 rounded-xl cursor-pointer">필터 초기화</button>
+      </div>
+
+      <!-- 5. Upcoming Payments Summary -->
+      <section class="luxury-card rounded-3xl overflow-hidden">
+        <div
+          onclick="toggleUpcomingSection()"
+          role="button"
+          tabindex="0"
+          id="upcomingHeaderBtn"
+          aria-expanded="true"
+          class="px-5 py-4 bg-ivory/70 hover:bg-ivory transition cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 border-b border-champagne"
+        >
+          <div class="flex items-center gap-2.5">
+            <span id="upcomingChevron" class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-white border border-champagne text-stone-600 transition-transform duration-200 rotate-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+            </span>
+            <h2 class="text-sm font-extrabold text-stone-800 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              미완료 항목 요약 (잔금 및 정산 예정 내역)
+            </h2>
+            <span id="upcomingCountBadge" class="text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full tabular-nums">0건</span>
+          </div>
+          <span id="upcomingToggleText" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-champagne text-stone-600">숨기기</span>
+        </div>
+        <div id="upcomingPaymentsBody" class="p-5">
+          <div id="upcomingPaymentsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- WORKSPACE 2: COUPLE SALARY TRACKER (2025 ~ 2026+)                   -->
+    <!-- =================================================================== -->
+    <div id="salaryWorkspace" class="hidden space-y-6">
+
+      <!-- Year Tabs & Banner -->
+      <section class="luxury-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-extrabold text-stone-500 mr-1">연도 선택</span>
+          <div id="salaryYearTabs" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+        <span id="salaryYearStatusBadge" class="text-xs font-bold bg-sand text-stone-700 px-3 py-1 rounded-full"></span>
+      </section>
+
+      <!-- KPI Summary Cards (4 cols) -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- Combined Total -->
+        <div class="luxury-card-dark text-white rounded-3xl p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-stone-300">부부 합산 총 수입</span>
+            <span id="salKpiCombinedYoY" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full tabular-nums bg-white/15">-</span>
+          </div>
+          <p id="salKpiCombinedTotal" class="text-xl sm:text-2xl font-extrabold tabular-nums mt-2.5 tracking-tight">0원</p>
+          <p id="salKpiCombinedAvg" class="text-xs text-stone-300 mt-2 tabular-nums">월급평균 0원</p>
+        </div>
+
+        <!-- Person 1: 성열(21일) -->
+        <div class="luxury-card rounded-3xl p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+              <span class="text-xs font-bold text-stone-700">성열 (매월 21일)</span>
+            </div>
+            <span id="salKpiP1YoY" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full tabular-nums bg-sand text-stone-600">-</span>
+          </div>
+          <p id="salKpiP1Total" class="text-xl sm:text-2xl font-extrabold text-stone-900 tabular-nums mt-2.5 tracking-tight">0원</p>
+          <p id="salKpiP1Avg" class="text-xs text-stone-500 mt-2 tabular-nums">월급평균 0원</p>
+        </div>
+
+        <!-- Person 2: 정은(25일) -->
+        <div class="luxury-card rounded-3xl p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span class="text-xs font-bold text-stone-700">정은 (매월 25일)</span>
+            </div>
+            <span id="salKpiP2YoY" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full tabular-nums bg-sand text-stone-600">-</span>
+          </div>
+          <p id="salKpiP2Total" class="text-xl sm:text-2xl font-extrabold text-stone-900 tabular-nums mt-2.5 tracking-tight">0원</p>
+          <p id="salKpiP2Avg" class="text-xs text-stone-500 mt-2 tabular-nums">월급평균 0원</p>
+        </div>
+
+        <!-- Ratio & Peak Month -->
+        <div class="luxury-card rounded-3xl p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-stone-600">비중 & 최고 수입월</span>
+            <span id="salPeakMonthBadge" class="text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full">-</span>
+          </div>
+          <div class="mt-2.5 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold tabular-nums">
+              <span class="text-sky-600" id="salShareP1">성열 0%</span>
+              <span class="text-rose-600" id="salShareP2">정은 0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-rose-100 overflow-hidden flex">
+              <div id="salShareBarP1" class="bg-sky-500 h-full transition-all duration-500" style="width: 50%"></div>
+              <div id="salShareBarP2" class="bg-rose-500 h-full transition-all duration-500" style="width: 50%"></div>
+            </div>
+          </div>
+          <p id="salWeddingRatioText" class="text-[11px] text-stone-500 mt-2 truncate"></p>
+        </div>
+      </section>
+
+      <!-- 12-Month Visual Bar Chart + Dedicated OPI Panel -->
+      <section class="luxury-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 id="salaryChartTitle" class="text-base font-extrabold text-zinc-900">2026년도 월별 급여 추이</h3>
+            <p class="text-xs text-zinc-500 mt-0.5">막대를 클릭하면 해당 월의 급여와 메모를 바로 수정할 수 있습니다. (연말 OPI는 하단에 별도 표시)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-zinc-600">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-gradient-to-b from-sky-400 to-sky-600"></span>성열(21일)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-gradient-to-b from-rose-400 to-rose-600"></span>정은(25일)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-gradient-to-b from-amber-300 to-amber-500"></span>TAI / OPI(현금)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-gradient-to-b from-indigo-400 to-indigo-600"></span>OPI2(자사주)</span>
+          </div>
+        </div>
+
+        <div id="salaryChartContainer" class="pt-5 pb-2 overflow-x-auto"></div>
+      </section>
+
+      <!-- Monthly Detail Matrix Table -->
+      <section class="luxury-card rounded-3xl overflow-hidden">
+        <div class="px-5 py-4 bg-ivory/70 border-b border-champagne flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 id="salaryTableTitle" class="text-sm sm:text-base font-extrabold text-stone-900">2026년도 월별 상세 표</h3>
+            <p class="text-xs text-stone-500 mt-0.5">각 월 칸을 클릭해 급여·TAI(7/12월 성열)를 수정하거나, 우측 🎁 연말 OPI 열에서 성과급을 입력하세요.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-xs text-right border-collapse">
+            <thead id="salaryMatrixHead" class="bg-zinc-100/90 text-stone-700 border-b border-champagne"></thead>
+            <tbody id="salaryMatrixBody" class="divide-y divide-sand"></tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Cards -->
+        <div id="salaryMobileList" class="md:hidden divide-y divide-sand"></div>
+      </section>
+
+      <!-- Year-over-Year Comparison Table -->
+      <section class="luxury-card rounded-3xl overflow-hidden">
+        <div class="px-5 py-4 bg-ivory/70 border-b border-champagne">
+          <h3 class="text-sm sm:text-base font-extrabold text-stone-900">연도별 누적 수입 비교</h3>
+          <p class="text-xs text-stone-500 mt-0.5">월급평균은 성과급을 제외한 실제 입력 개월 수 기준이며, 합계는 TAI·OPI를 포함한 총 수입입니다.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-right border-collapse">
+            <thead class="bg-sand/50 text-stone-600 border-b border-champagne">
+              <tr>
+                <th class="py-3.5 px-4 text-left font-bold">연도</th>
+                <th class="py-3.5 px-3 font-bold">성열 합계 (월급평균)</th>
+                <th class="py-3.5 px-3 font-bold">성열 증감률</th>
+                <th class="py-3.5 px-3 font-bold">정은 합계 (월급평균)</th>
+                <th class="py-3.5 px-3 font-bold">정은 증감률</th>
+                <th class="py-3.5 px-4 font-bold text-rose-700">합산 총 수입 (월급평균)</th>
+                <th class="py-3.5 px-4 font-bold">합산 증감률</th>
+              </tr>
+            </thead>
+            <tbody id="salaryYoYBody" class="divide-y divide-sand"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-stone-400">
+    웨딩 체크리스트는 구글 시트 & 브라우저에 자동 저장되며, 월급 기록장은 현재 브라우저(LocalStorage)에 저장됩니다. 엑셀(.xlsx)로 언제든 백업하세요.
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- MODALS                                                              -->
+  <!-- =================================================================== -->
+
+  <!-- Summary Detail Breakdown Modal -->
+  <div id="summaryDetailModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closeSummaryDetailModal()">
+    <div class="bg-white border border-champagne rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-5 py-4 bg-ivory border-b border-champagne flex items-center justify-between gap-3">
+        <div>
+          <span id="summaryDetailBadge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1">요약 상세</span>
+          <h3 id="summaryDetailTitle" class="text-base sm:text-lg font-extrabold text-stone-900">항목 상세 내역</h3>
+          <p id="summaryDetailSubtitle" class="text-xs text-stone-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeSummaryDetailModal()" class="text-stone-400 hover:text-stone-700 p-1.5 rounded-xl hover:bg-sand transition cursor-pointer">✕</button>
+      </div>
+      <div class="px-5 py-3.5 bg-sand/50 border-b border-champagne flex flex-wrap items-center justify-between gap-2">
+        <span id="summaryDetailTotalLabel" class="text-xs font-bold text-stone-600">합계 금액</span>
+        <span id="summaryDetailTotalValue" class="text-lg sm:text-xl font-extrabold tabular-nums text-stone-900">0원</span>
+      </div>
+      <div id="summaryDetailBody" class="p-4 sm:p-5 max-h-[60vh] overflow-y-auto space-y-2"></div>
+      <div class="px-5 py-3.5 bg-ivory border-t border-champagne flex items-center justify-between gap-2">
+        <span class="text-[11px] text-stone-400">항목을 클릭하면 바로 수정할 수 있습니다.</span>
+        <button type="button" onclick="closeSummaryDetailModal()" class="btn-3d-light px-4 py-2 text-xs sm:text-sm font-semibold text-stone-700 rounded-xl cursor-pointer">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Add / Edit Wedding Item Modal -->
+  <div id="itemModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closeItemModal()">
+    <div class="bg-white border border-champagne rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-5 py-4 bg-ivory border-b border-champagne flex items-center justify-between">
+        <h3 id="modalTitle" class="text-base font-extrabold text-stone-900">새 웨딩 항목 추가</h3>
+        <button type="button" onclick="closeItemModal()" class="text-stone-400 hover:text-stone-700 p-1 rounded-lg cursor-pointer">✕</button>
+      </div>
+
+      <form id="itemForm" onsubmit="handleSaveItem(event)" class="p-5 space-y-4 max-h-[84vh] overflow-y-auto">
+        <input type="hidden" id="editItemId" />
+        <input type="hidden" id="formCategory" value="식장" />
+
+        <!-- Quick Category Chips -->
+        <div>
+          <label class="block text-xs font-extrabold text-stone-600 mb-2">1. 카테고리 선택 (단계 자동 연결)</label>
+          <div id="modalCategoryChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Item Name & Total -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="formSubCategory" class="block text-xs font-extrabold text-stone-600 mb-1">2. 항목명 *</label>
+            <input
+              type="text"
+              id="formSubCategory"
+              required
+              placeholder="예: 청첩장, 부케, 식대..."
+              class="w-full px-3.5 py-2.5 text-sm font-semibold bg-ivory border border-champagne rounded-xl focus:outline-none focus:border-rose-400 focus:bg-white"
+            />
+          </div>
+          <div>
+            <label for="formTotal" class="block text-xs font-extrabold text-rose-600 mb-1">3. 총액 (원) *</label>
+            <input
+              type="number"
+              id="formTotal"
+              min="0"
+              step="1"
+              required
+              oninput="updateKoreanHints()"
+              class="w-full px-3.5 py-2.5 text-sm font-extrabold bg-white border border-rose-200 rounded-xl text-right tabular-nums focus:outline-none focus:border-rose-500"
+            />
+            <span id="hintTotal" class="block text-[11px] text-rose-500 font-semibold text-right mt-0.5 h-3.5"></span>
+          </div>
+        </div>
+
+        <!-- Quick Amount Buttons -->
+        <div class="flex flex-wrap items-center gap-1.5 -mt-1">
+          <button type="button" onclick="addQuickAmount(100000)" class="px-2.5 py-1 text-[11px] font-bold bg-sand hover:bg-champagne text-stone-700 rounded-lg cursor-pointer">+10만</button>
+          <button type="button" onclick="addQuickAmount(500000)" class="px-2.5 py-1 text-[11px] font-bold bg-sand hover:bg-champagne text-stone-700 rounded-lg cursor-pointer">+50만</button>
+          <button type="button" onclick="addQuickAmount(1000000)" class="px-2.5 py-1 text-[11px] font-bold bg-sand hover:bg-champagne text-stone-700 rounded-lg cursor-pointer">+100만</button>
+          <button type="button" onclick="document.getElementById('formTotal').value=0;updateKoreanHints();" class="px-2.5 py-1 text-[11px] font-semibold bg-white border border-champagne text-stone-400 hover:text-stone-700 rounded-lg cursor-pointer">0원</button>
+          <div class="ml-auto flex items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-700 cursor-pointer">
+              <input type="checkbox" id="formCompleted" onchange="updateCompletedLabel()" class="w-4 h-4 accent-rose-500 rounded cursor-pointer" />
+              <span id="completedLabelText">진행중</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Collapsible Advanced Details -->
+        <details id="itemAdvancedDetails" class="group bg-ivory/70 border border-champagne rounded-2xl overflow-hidden">
+          <summary class="px-4 py-3 text-xs font-extrabold text-stone-700 cursor-pointer flex items-center justify-between select-none list-none">
+            <span>⚙️ 상세 설정 (업체 · 분할결제 · 일정 · 할 일 · 메모)</span>
+            <span class="text-stone-400 group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+
+          <div class="px-4 pb-4 pt-2 space-y-3.5 border-t border-champagne/80 bg-white/60">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-stone-500 mb-1">구분</label>
+                <div class="grid grid-cols-2 bg-ivory p-1 rounded-xl border border-champagne">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="itemType" value="지출" class="peer sr-only" checked />
+                    <div class="text-center text-xs font-semibold py-1 rounded-lg peer-checked:bg-rose-500 peer-checked:text-white text-stone-600">지출(-)</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="itemType" value="수익" class="peer sr-only" />
+                    <div class="text-center text-xs font-semibold py-1 rounded-lg peer-checked:bg-sage-600 peer-checked:text-white text-stone-600">수익(+)</div>
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label for="formStage" class="block text-[11px] font-bold text-stone-500 mb-1">준비 단계</label>
+                <select id="formStage" class="w-full px-2.5 py-1.5 text-xs bg-white border border-champagne rounded-xl focus:outline-none focus:border-rose-400">
+                  <option value="1. 사전준비">1. 사전준비</option>
+                  <option value="2. 촬영">2. 촬영</option>
+                  <option value="3. 웨딩">3. 웨딩</option>
+                  <option value="4. 신혼여행">4. 신혼여행</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label for="formVendor" class="block text-[11px] font-bold text-stone-500 mb-1">업체명</label>
+                <input type="text" id="formVendor" placeholder="예: 그랜드모먼트" class="w-full px-2.5 py-1.5 text-xs bg-white border border-champagne rounded-lg" />
+              </div>
+              <div>
+                <label for="formMethod" class="block text-[11px] font-bold text-stone-500 mb-1">결제수단</label>
+                <select id="formMethod" class="w-full px-2.5 py-1.5 text-xs bg-white border border-champagne rounded-lg">
+                  <option value="현금">현금</option>
+                  <option value="카드">카드</option>
+                  <option value="카드/현금">카드/현금</option>
+                  <option value="동백전">동백전</option>
+                  <option value="제로페이">제로페이</option>
+                  <option value="계좌이체">계좌이체</option>
+                  <option value="">미정/기타</option>
+                </select>
+              </div>
+              <div>
+                <label for="formDueText" class="block text-[11px] font-bold text-stone-500 mb-1">기한/시기</label>
+                <input type="text" id="formDueText" placeholder="예: 예식 2주 전" class="w-full px-2.5 py-1.5 text-xs bg-white border border-champagne rounded-lg" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="formDeposit" class="block text-[11px] font-semibold text-stone-500 mb-1">예약금</label>
+                <input type="number" id="formDeposit" min="0" step="1" oninput="autoSyncTotalFromParts();updateKoreanHints();" class="w-full px-2 py-1.5 text-xs bg-white border border-champagne rounded-lg text-right tabular-nums" />
+                <span id="hintDeposit" class="block text-[10px] text-stone-400 text-right mt-0.5 h-3"></span>
+              </div>
+              <div>
+                <label for="formInterim" class="block text-[11px] font-semibold text-stone-500 mb-1">중도금</label>
+                <input type="number" id="formInterim" min="0" step="1" oninput="autoSyncTotalFromParts();updateKoreanHints();" class="w-full px-2 py-1.5 text-xs bg-white border border-champagne rounded-lg text-right tabular-nums" />
+                <span id="hintInterim" class="block text-[10px] text-stone-400 text-right mt-0.5 h-3"></span>
+              </div>
+              <div>
+                <label for="formBalance" class="block text-[11px] font-semibold text-stone-500 mb-1">잔금</label>
+                <input type="number" id="formBalance" min="0" step="1" oninput="autoSyncTotalFromParts();updateKoreanHints();" class="w-full px-2 py-1.5 text-xs bg-white border border-champagne rounded-lg text-right tabular-nums" />
+                <span id="hintBalance" class="block text-[10px] text-stone-400 text-right mt-0.5 h-3"></span>
+              </div>
+            </div>
+            <div class="flex justify-end gap-1.5 -mt-1">
+              <button type="button" onclick="calcBalanceFromTotal()" class="text-[11px] font-semibold bg-sand hover:bg-champagne px-2 py-1 rounded-lg cursor-pointer">잔금 자동계산</button>
+              <button type="button" onclick="calcTotalFromParts()" class="text-[11px] font-semibold bg-sand hover:bg-champagne px-2 py-1 rounded-lg cursor-pointer">총액 합산</button>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="block text-[11px] font-bold text-stone-500">세부 준비 할 일</label>
+              <div id="modalSubTaskList" class="space-y-1"></div>
+              <div class="flex items-center gap-1.5">
+                <input type="text" id="modalNewSubTaskInput" placeholder="예: 잔금 입금, 후기 작성..." onkeydown="if(event.key==='Enter'){event.preventDefault();addModalSubTask();}" class="flex-1 px-2.5 py-1.5 text-xs bg-white border border-champagne rounded-lg" />
+                <button type="button" onclick="addModalSubTask()" class="px-3 py-1.5 text-xs font-bold bg-stone-800 text-white rounded-lg cursor-pointer">+ 추가</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="formNote" class="block text-[11px] font-bold text-stone-500 mb-1">메모</label>
+              <textarea id="formNote" rows="2" placeholder="할인 조건, 포함 내역 등 메모" class="w-full px-2.5 py-1.5 text-xs bg-white border border-champagne rounded-lg"></textarea>
+            </div>
+          </div>
+        </details>
+
+        <div class="pt-1 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeItemModal()" class="btn-3d-light px-4 py-2.5 text-sm font-semibold text-stone-600 rounded-xl cursor-pointer">취소</button>
+          <button type="submit" class="btn-3d-dark px-5 py-2.5 text-sm font-bold text-white rounded-xl cursor-pointer">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Salary Edit Modal (Month-specific: P1 TAI only on 7월/12월, P2 Single Field) -->
+  <div id="salaryEditModal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closeSalaryEditModal()">
+    <div class="bg-white border border-champagne rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-5 py-4 bg-ivory border-b border-champagne flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold text-rose-600 uppercase tracking-wider">월급 입력 · 수정</span>
+          <h3 id="salaryEditModalTitle" class="text-base font-extrabold text-stone-900">2026년 12월 급여</h3>
+        </div>
+        <button type="button" onclick="closeSalaryEditModal()" class="text-stone-400 hover:text-stone-700 p-1 cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="handleSaveSalaryMonth(event)" class="p-5 space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="salFormYear" class="block text-xs font-bold text-stone-600 mb-1">연도</label>
+            <select id="salFormYear" onchange="syncSalaryModalFields()" class="w-full px-3 py-2 text-sm font-semibold bg-ivory border border-champagne rounded-xl focus:outline-none focus:border-rose-400"></select>
+          </div>
+          <div>
+            <label for="salFormMonth" class="block text-xs font-bold text-stone-600 mb-1">월</label>
+            <select id="salFormMonth" onchange="syncSalaryModalFields()" class="w-full px-3 py-2 text-sm font-semibold bg-ivory border border-champagne rounded-xl focus:outline-none focus:border-rose-400">
+              <option value="1">1월</option><option value="2">2월</option><option value="3">3월</option>
+              <option value="4">4월</option><option value="5">5월</option><option value="6">6월</option>
+              <option value="7">7월 (TAI 지급월)</option><option value="8">8월</option><option value="9">9월</option>
+              <option value="10">10월</option><option value="11">11월</option><option value="12">12월 (TAI 지급월)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Person 1: 성열 (21일) + TAI (ONLY visible on 7월, 12월) -->
+        <div class="space-y-2.5 bg-sky-50/70 border border-sky-200/80 rounded-2xl p-3.5">
+          <div>
+            <label for="salFormP1" class="block text-xs font-extrabold text-sky-900 mb-1">성열 (매월 21일) 월급</label>
+            <input type="number" id="salFormP1" min="0" step="1" placeholder="미입력 시 비워두세요" oninput="updateSalaryModalHints()" class="w-full px-3 py-2 text-sm font-bold bg-white border border-sky-200 rounded-xl text-right tabular-nums focus:outline-none focus:border-sky-500" />
+            <span id="salHintP1" class="block text-[11px] text-sky-700 text-right mt-0.5 h-3.5"></span>
+          </div>
+
+          <div id="salTaiSection" class="hidden pt-2 border-t border-sky-200/70">
+            <div class="flex items-center justify-between mb-1">
+              <label id="salFormP1BonusLabel" for="salFormP1Bonus" class="text-[11px] font-extrabold text-amber-900">TAI 성과급</label>
+              <span class="text-[10px] font-semibold text-amber-700 bg-amber-100/80 px-1.5 py-0.5 rounded">월급평균 제외 · 합계 포함</span>
+            </div>
+            <input type="number" id="salFormP1Bonus" min="0" step="1" placeholder="TAI 금액 입력 (선택)" oninput="updateSalaryModalHints()" class="w-full px-3 py-1.5 text-sm font-bold bg-white border border-amber-300 rounded-xl text-right tabular-nums focus:outline-none focus:border-amber-500" />
+            <span id="salHintP1Bonus" class="block text-[10px] text-amber-700 text-right mt-0.5 h-3.5"></span>
+          </div>
+        </div>
+
+        <!-- Person 2: 정은 (25일) — SINGLE INPUT FIELD ONLY, NO TAI -->
+        <div class="bg-rose-50/70 border border-rose-200/80 rounded-2xl p-3.5">
+          <label for="salFormP2" class="block text-xs font-extrabold text-rose-900 mb-1">정은 (매월 25일) 월급</label>
+          <input type="number" id="salFormP2" min="0" step="1" placeholder="미입력 시 비워두세요" oninput="updateSalaryModalHints()" class="w-full px-3 py-2 text-sm font-bold bg-white border border-rose-200 rounded-xl text-right tabular-nums focus:outline-none focus:border-rose-500" />
+          <span id="salHintP2" class="block text-[11px] text-rose-700 text-right mt-0.5 h-3.5"></span>
+        </div>
+
+        <div>
+          <label for="salFormMemo" class="block text-xs font-bold text-stone-600 mb-1">이달 메모 (선택)</label>
+          <input type="text" id="salFormMemo" placeholder="예: 명절 상여, 연말정산 환급 등" class="w-full px-3 py-2 text-sm bg-ivory border border-champagne rounded-xl focus:outline-none focus:border-rose-400" />
+        </div>
+
+        <div class="bg-sand/70 border border-champagne rounded-xl px-4 py-2.5 flex items-center justify-between text-xs">
+          <span class="font-bold text-stone-600">이달 합산 수령액</span>
+          <span id="salFormSumPreview" class="text-base font-extrabold text-stone-900 tabular-nums">0원</span>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeSalaryEditModal()" class="btn-3d-light px-4 py-2.5 text-sm font-semibold text-stone-600 rounded-xl cursor-pointer">취소</button>
+          <button type="submit" class="btn-3d-dark px-5 py-2.5 text-sm font-bold text-white rounded-xl cursor-pointer">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Year-End Bonus Modal (OPI Cash + OPI2 Stock: Price × Shares Auto-Calc) -->
+  <div id="bonusModal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closeBonusModal()">
+    <div class="bg-white border border-champagne rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-5 py-4 bg-gradient-to-r from-amber-50 to-indigo-50/40 border-b border-champagne flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold text-amber-800 uppercase tracking-wider">🎁 연말 성과급 (OPI · OPI2)</span>
+          <h3 id="bonusModalTitle" class="text-base font-extrabold text-stone-900">2026년도 연말 성과급</h3>
+        </div>
+        <button type="button" onclick="closeBonusModal()" class="text-stone-400 hover:text-stone-700 p-1 cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="handleSaveBonus(event)" class="p-5 space-y-4">
+        <input type="hidden" id="bonusFormYear" />
+
+        <!-- 성열: OPI(현금) + OPI2(자사주: 단가 × 수량) -->
+        <div class="bg-sky-50/60 border border-sky-200/80 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-sky-900">성열 (연말 성과급)</span>
+            <span class="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">월급평균 제외 · 합계 포함</span>
+          </div>
+
+          <div>
+            <label for="bonusFormP1Opi" class="block text-xs font-bold text-stone-700 mb-1">OPI (초과이익성과급 · 현금)</label>
+            <input type="number" id="bonusFormP1Opi" min="0" step="1" placeholder="0" oninput="updateBonusModalHints()" class="w-full px-3 py-2 text-sm font-bold bg-white border border-amber-300 rounded-xl text-right tabular-nums focus:outline-none focus:border-amber-500" />
+            <span id="bonusHintP1Opi" class="block text-[11px] text-amber-700 text-right mt-0.5 h-3.5"></span>
+          </div>
+
+          <div class="pt-2.5 border-t border-sky-200/70 space-y-2">
+            <label class="block text-xs font-bold text-indigo-900">OPI2 (특별경영성과급 · 자사주)</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="bonusFormP1Opi2Price" class="block text-[11px] font-semibold text-indigo-700 mb-1">1주당 금액 (원)</label>
+                <input type="number" id="bonusFormP1Opi2Price" min="0" step="1" placeholder="예: 55000" oninput="updateBonusModalHints()" class="w-full px-3 py-2 text-sm font-bold bg-white border border-indigo-200 rounded-xl text-right tabular-nums focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label for="bonusFormP1Opi2Shares" class="block text-[11px] font-semibold text-indigo-700 mb-1">지급 수량 (주)</label>
+                <input type="number" id="bonusFormP1Opi2Shares" min="0" step="1" placeholder="예: 100" oninput="updateBonusModalHints()" class="w-full px-3 py-2 text-sm font-bold bg-white border border-indigo-200 rounded-xl text-right tabular-nums focus:outline-none focus:border-indigo-500" />
+              </div>
+            </div>
+            <div class="bg-indigo-100/70 border border-indigo-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+              <span id="bonusOpi2Formula" class="text-indigo-700 font-semibold">단가 × 수량</span>
+              <span id="bonusOpi2TotalText" class="font-extrabold text-indigo-900 tabular-nums">0원</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 정은: 연말 성과급 (선택) -->
+        <div class="bg-rose-50/60 border border-rose-200/80 rounded-2xl p-4">
+          <label for="bonusFormP2" class="block text-xs font-extrabold text-rose-900 mb-1">정은 (연말 성과급 · 선택)</label>
+          <input type="number" id="bonusFormP2" min="0" step="1" placeholder="0" oninput="updateBonusModalHints()" class="w-full px-3 py-2 text-sm font-bold bg-white border border-rose-200 rounded-xl text-right tabular-nums focus:outline-none focus:border-rose-500" />
+          <span id="bonusHintP2" class="block text-[11px] text-rose-700 text-right mt-0.5 h-3.5"></span>
+        </div>
+
+        <div>
+          <label for="bonusFormMemo" class="block text-xs font-bold text-stone-600 mb-1">성과급 메모</label>
+          <input type="text" id="bonusFormMemo" placeholder="예: 2027년 1월 지급, 자사주 의무보유 1년" class="w-full px-3 py-2 text-sm bg-ivory border border-champagne rounded-xl focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 flex items-center justify-between text-xs">
+          <span class="font-bold text-amber-900">연말 성과급 합계 (현금+자사주)</span>
+          <span id="bonusTotalPreview" class="text-base font-extrabold text-amber-900 tabular-nums">0원</span>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeBonusModal()" class="btn-3d-light px-4 py-2.5 text-sm font-semibold text-stone-600 rounded-xl cursor-pointer">취소</button>
+          <button type="submit" class="btn-3d-dark px-5 py-2.5 text-sm font-bold text-white rounded-xl cursor-pointer">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Year Modal -->
+  <div id="addYearModal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closeAddYearModal()">
+    <div class="bg-white border border-champagne rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-stone-900">새 연도 시트 추가</h3>
+        <button type="button" onclick="closeAddYearModal()" class="text-stone-400 hover:text-stone-700 p-1 cursor-pointer">✕</button>
+      </div>
+      <div>
+        <label for="newYearInput" class="block text-xs font-bold text-stone-600 mb-1">추가할 연도 (예: 2027)</label>
+        <input type="number" id="newYearInput" min="2020" max="2040" value="2027" class="w-full px-3.5 py-2.5 text-sm font-bold bg-ivory border border-champagne rounded-xl focus:outline-none focus:border-rose-400" />
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeAddYearModal()" class="btn-3d-light px-4 py-2 text-sm font-semibold text-stone-600 rounded-xl cursor-pointer">취소</button>
+        <button type="button" onclick="confirmAddYear()" class="btn-3d-dark px-4 py-2 text-sm font-bold text-white rounded-xl cursor-pointer">추가하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Excel Import Modal -->
+  <div id="excelImportModal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closeExcelImportModal()">
+    <div class="bg-white border border-champagne rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between border-b border-champagne pb-3">
+        <h3 class="text-base font-extrabold text-stone-900">엑셀(.xlsx / .csv) 파일로 업데이트</h3>
+        <button type="button" onclick="closeExcelImportModal()" class="text-stone-400 hover:text-stone-700 p-1 cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-stone-600 leading-relaxed">작성하신 엑셀 파일을 선택하면 대분류·소분류·업체·금액·결제완료·메모를 자동으로 인식해 체크리스트를 업데이트합니다.</p>
+      <label class="flex flex-col items-center justify-center border-2 border-dashed border-champagne hover:border-rose-400 bg-ivory/60 rounded-2xl p-6 cursor-pointer transition">
+        <span class="text-xs font-bold text-stone-700">클릭하여 엑셀(.xlsx, .xls, .csv) 파일 선택</span>
+        <span id="excelFileNameLabel" class="text-[11px] text-stone-400 mt-1">선택된 파일 없음</span>
+        <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" onchange="handleExcelFileSelect(event)" class="hidden" />
+      </label>
+      <div id="excelImportOptions" class="hidden space-y-3 bg-ivory border border-champagne rounded-xl p-3.5">
+        <p id="excelPreviewText" class="text-xs font-bold text-sage-700"></p>
+        <div class="space-y-1.5 text-xs">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="importMode" value="merge" checked class="accent-rose-500" />
+            <span><strong>기존 항목과 병합 업데이트</strong></span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="importMode" value="replace" class="accent-rose-500" />
+            <span><strong>엑셀 내용으로 전체 교체</strong></span>
+          </label>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeExcelImportModal()" class="btn-3d-light px-4 py-2 text-xs sm:text-sm font-semibold text-stone-600 rounded-xl cursor-pointer">취소</button>
+        <button type="button" id="applyExcelImportBtn" disabled onclick="applyExcelImport()" class="px-4 py-2 text-xs sm:text-sm font-bold text-white bg-rose-500 disabled:bg-stone-300 hover:bg-rose-600 rounded-xl cursor-pointer">반영하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closeConfirmModal()">
+    <div class="bg-white border border-champagne rounded-3xl max-w-sm w-full p-5 shadow-2xl animate-fade-in">
+      <h3 id="confirmTitle" class="text-base font-extrabold text-stone-900">확인</h3>
+      <p id="confirmMessage" class="text-sm text-stone-600 mt-2 leading-relaxed"></p>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeConfirmModal()" class="btn-3d-light px-4 py-2 text-sm font-semibold text-stone-600 rounded-xl cursor-pointer">취소</button>
+        <button type="button" id="confirmActionBtn" class="px-4 py-2 text-sm font-bold text-white bg-rose-500 hover:bg-rose-600 rounded-xl cursor-pointer">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & INITIAL DATA
+    // =========================================================================
+    const STORAGE_KEY = 'wedding_checklist_app_v4';
+    const SALARY_STORAGE_KEY = 'couple_salary_records_v3';
+    const DATE_STORAGE_KEY = 'wedding_target_date_v1';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby_7vElogX8kXVarYh8-v1K9JZefIWR20iueEZ8YJlRgoLMHP8eU_C9137fxnzP9xcY/exec';
+
+    const STAGE_ORDER = ['1. 사전준비', '2. 촬영', '3. 웨딩', '4. 신혼여행'];
+    const STAGE_SUBTITLES = {
+      '1. 사전준비': '상견례 선물·식사, 양가 가족 의상·메이크업, 피부관리·기타 준비',
+      '2. 촬영': '스튜디오(벨르 통합), 촬영 준비물 쇼핑, 웨딩액자·앨범 구성 확인',
+      '3. 웨딩': '웨딩밴드·캐시백, 홀드메·식비, 예복, 본식스냅·DVD, 청첩장',
+      '4. 신혼여행': '항공·숙소·투어 예약 및 신혼여행 준비물'
+    };
+    const STAGE_THEMES = {
+      '1. 사전준비': { num: '01', badgeBg: 'bg-purple-50 text-purple-700 border-purple-200', headerBg: 'bg-gradient-to-r from-purple-50/60 via-ivory to-ivory', barColor: 'bg-purple-500' },
+      '2. 촬영': { num: '02', badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200', headerBg: 'bg-gradient-to-r from-emerald-50/60 via-ivory to-ivory', barColor: 'bg-emerald-500' },
+      '3. 웨딩': { num: '03', badgeBg: 'bg-rose-50 text-rose-700 border-rose-200', headerBg: 'bg-gradient-to-r from-rose-50/70 via-ivory to-ivory', barColor: 'bg-rose-500' },
+      '4. 신혼여행': { num: '04', badgeBg: 'bg-cyan-50 text-cyan-700 border-cyan-200', headerBg: 'bg-gradient-to-r from-cyan-50/60 via-ivory to-ivory', barColor: 'bg-cyan-500' }
+    };
+    const QUICK_CATEGORIES = ['상견례', '양가 가족', '촬영', '예물', '식장', '예복', '본식', '신혼여행', '기타'];
+
+    const INITIAL_ITEMS = [
+      { id: 'w-1', stage: '1. 사전준비', dueText: '상견례 완료', category: '상견례', subCategory: '양가선물', vendor: '닥스', type: '지출', method: '카드', deposit: 0, interim: 0, balance: 0, total: 468000, completed: true, note: '아버지(베레모,머플러), 어머니(스카프)', subTasks: [{ id: 'st-101', text: '양가 부모님 선물 구매 및 포장 완료', done: true }] },
+      { id: 'w-2', stage: '1. 사전준비', dueText: '상견례 정산', category: '상견례', subCategory: '식사', vendor: '해운대 연', type: '지출', method: '카드', deposit: 0, interim: 0, balance: 0, total: 0, completed: false, note: '식사 결제 금액 입력 필요', subTasks: [{ id: 'st-102', text: '상견례 식사 최종 결제 금액 기입하기', done: false }] },
+      { id: 'w-3', stage: '1. 사전준비', dueText: '예식 1~2개월 전', category: '양가 가족', subCategory: '혼주한복', vendor: '', type: '지출', method: '', deposit: 0, interim: 0, balance: 0, total: 0, completed: false, note: '양가 어머님 한복 대여/맞춤 업체 선정 및 가봉', subTasks: [{ id: 'st-103', text: '혼주한복 업체 투어 및 피팅 예약', done: false }] },
+      { id: 'w-4', stage: '1. 사전준비', dueText: '결제 완료', category: '양가 가족', subCategory: '혼주양복', vendor: '루쏘소', type: '지출', method: '카드', deposit: 0, interim: 0, balance: 0, total: 670000, completed: true, note: '혼주 양복 결제 완료', subTasks: [{ id: 'st-104', text: '혼주 양복 맞춤 및 결제 완료', done: true }] },
+      { id: 'w-5', stage: '1. 사전준비', dueText: '예식 1개월 전', category: '양가 가족', subCategory: '동생들옷', vendor: '', type: '지출', method: '', deposit: 0, interim: 0, balance: 600000, total: 600000, completed: false, note: '30만원/인', subTasks: [{ id: 'st-105', text: '동생들 의상 구매/지원 정산 (30만원/인)', done: false }] },
+      { id: 'w-6', stage: '1. 사전준비', dueText: '예식 1개월 전', category: '양가 가족', subCategory: '메이크업', vendor: '', type: '지출', method: '', deposit: 0, interim: 0, balance: 0, total: 0, completed: false, note: '혼주(남): 8.8만원 (양가 인원 확정 후 총액 입력)', subTasks: [{ id: 'st-106', text: '양가 가족 헤어·메이크업 인원 확정 및 예약', done: false }] },
+      { id: 'w-7', stage: '1. 사전준비', dueText: '결제 완료', category: '기타', subCategory: '피부관리', vendor: '피부과', type: '지출', method: '카드', deposit: 1353000, interim: 0, balance: 0, total: 1353000, completed: true, note: '실크웨이브(3회)+제모+턱보톡스', subTasks: [{ id: 'st-107', text: '실크웨이브 3회 + 제모 + 턱보톡스 결제 완료', done: true }] },
+      { id: 'w-8', stage: '1. 사전준비', dueText: '진단 완료', category: '기타', subCategory: '퍼스널컬러', vendor: '톤앤미-서면', type: '지출', method: '현금', deposit: 0, interim: 0, balance: 0, total: 259000, completed: true, note: '퍼스널컬러 컨설팅 완료', subTasks: [] },
+      { id: 'w-9', stage: '1. 사전준비', dueText: '예식 2주 전', category: '기타', subCategory: '본식 기타 준비', vendor: '', type: '지출', method: '', deposit: 0, interim: 0, balance: 0, total: 0, completed: false, note: '부케·부토니에, 식전영상, 축가·사회자 섭외 등', subTasks: [{ id: 'st-108', text: '사회자 · 축가 섭외 및 식순 정리', done: false }, { id: 'st-109', text: '본식 부케 · 부토니에 디자인 확정', done: false }] },
+      { id: 'w-10', stage: '2. 촬영', dueText: '촬영·정산 완료', category: '촬영', subCategory: '스튜디오 (기본+추가금+헬퍼비 통합)', vendor: '벨르', type: '지출', method: '카드/현금', deposit: 300000, interim: 0, balance: 2270000, total: 2570000, completed: true, note: '• 기본 패키지(110만원): 드레스 4벌, 턱시도 3벌, 헤어변형 3회, 로드씬 2테마 S/V\n• 추가금(132만원): 드레스·턱시도·야외촬영·원본파일\n• 헬퍼비(15만원): 현장 현금 지급 완료', subTasks: [{ id: 'st-201', text: '기본 패키지 예약금(30만) 및 잔금(80만) 결제 완료', done: true }, { id: 'st-202', text: '추가금(132만) 결제 완료', done: true }, { id: 'st-203', text: '촬영 헬퍼비(15만) 현금 지급 완료', done: true }] },
+      { id: 'w-11', stage: '2. 촬영', dueText: '구매 완료', category: '촬영', subCategory: '준비물', vendor: '쇼핑', type: '지출', method: '카드', deposit: 0, interim: 0, balance: 438100, total: 438100, completed: true, note: '커플 운동화(28만3천9백), 성열 옷, 정은 누브라, 화이트크림, 네일', subTasks: [{ id: 'st-204', text: '촬영 준비물 구매 완료', done: true }] },
+      { id: 'w-12', stage: '2. 촬영', dueText: '셀렉 후 제작', category: '촬영', subCategory: '웨딩액자 · 앨범', vendor: '', type: '지출', method: '', deposit: 0, interim: 0, balance: 0, total: 0, completed: false, note: '패키지 기본 포함 여부 확인 후 별도 추가 제작 시 금액 입력', subTasks: [{ id: 'st-205', text: '벨르 · 고즈바이 액자·앨범 규격 확인', done: false }] },
+      { id: 'w-13', stage: '3. 웨딩', dueText: '결제 완료 (카드취소 확인)', category: '예물', subCategory: '웨딩밴드', vendor: '백작 바이 피렌체', type: '지출', method: '현금', deposit: 1464000, interim: 3200000, balance: 0, total: 4664000, completed: true, note: '2월에 카드결제 금액 414,000원 결제 취소 필요, 매월 50만원 동백전 결제(완료)', subTasks: [{ id: 'st-301', text: '매월 50만원 동백전 분할 결제 완료', done: true }, { id: 'st-302', text: '2월 카드결제 금액 414,000원 결제 취소 확인', done: false }] },
+      { id: 'w-14', stage: '3. 웨딩', dueText: '수령 완료', category: '예물', subCategory: '웨딩밴드 (동백전 캐시백)', vendor: '백작 바이 피렌체', type: '수익', method: '현금', deposit: 100000, interim: 300000, balance: 366400, total: 466400, completed: true, note: '동백전 10% 캐시백', subTasks: [{ id: 'st-303', text: '동백전 10% 캐시백 적립 확인', done: true }] },
+      { id: 'w-15', stage: '3. 웨딩', dueText: '잔금 후 환급 신청', category: '예물', subCategory: '다이렉트 웨딩 환급', vendor: '다이렉트 웨딩', type: '수익', method: '현금', deposit: 0, interim: 0, balance: 233200, total: 233200, completed: false, note: '잔금 입금 후 다이렉트 웨딩 카페에 환급신청 필요', subTasks: [{ id: 'st-304', text: '다이렉트 웨딩 카페 환급(233,200원) 신청', done: false }] },
+      { id: 'w-16', stage: '3. 웨딩', dueText: '정산 완료', category: '예물', subCategory: '커플링 금값', vendor: '', type: '수익', method: '현금', deposit: 0, interim: 0, balance: 0, total: 680000, completed: true, note: '기존 커플링 금 매입 수익', subTasks: [] },
+      { id: 'w-17', stage: '3. 웨딩', dueText: '예식 2개월전 / 2주전', category: '식장', subCategory: '홀드메', vendor: '그랜드모먼트(화이트홀)', type: '지출', method: '현금', deposit: 1650000, interim: 0, balance: 5350000, total: 7000000, completed: false, note: '잔금: 예식 2개월전 300만원, 예식 2주전 235만원\n[현금] 연출 도우미 5만원 / 드레스 헬퍼 15만원', subTasks: [{ id: 'st-305', text: '계약금 1,650,000원 입금 완료', done: true }, { id: 'st-306', text: '예식 2개월 전 1차 잔금 300만원 입금', done: false }, { id: 'st-307', text: '예식 2주 전 2차 잔금 235만원 입금', done: false }] },
+      { id: 'w-18', stage: '3. 웨딩', dueText: '드레스 투어/가봉 시', category: '식장', subCategory: '드레스 추가금', vendor: '엘리자베스', type: '지출', method: '', deposit: 0, interim: 0, balance: 0, total: 0, completed: false, note: '본식 드레스 피팅 후 업그레이드 추가금 발생 시 입력', subTasks: [] },
+      { id: 'w-19', stage: '3. 웨딩', dueText: '본식 당일 정산', category: '식장', subCategory: '식비', vendor: '그랜드모먼트(더숲)', type: '지출', method: '현금', deposit: 1480000, interim: 0, balance: 13320000, total: 14800000, completed: false, note: '보증인원 200명 x 74,000원(예약금 10%)', subTasks: [{ id: 'st-310', text: '식대 예약금 10% (1,480,000원) 납부 완료', done: true }, { id: 'st-312', text: '본식 당일 식대 잔금 (13,320,000원) 정산', done: false }] },
+      { id: 'w-20', stage: '3. 웨딩', dueText: '1월 초 잔금', category: '예복', subCategory: '예복', vendor: '루쏘소', type: '지출', method: '현금', deposit: 850000, interim: 0, balance: 440000, total: 1290000, completed: false, note: '1월 초 잔금 결제 필요(계약금 동백전 결제 완)', subTasks: [{ id: 'st-313', text: '계약금 850,000원 결제 완료', done: true }, { id: 'st-314', text: '1월 초 예복 잔금 440,000원 결제', done: false }] },
+      { id: 'w-21', stage: '3. 웨딩', dueText: '패키지 포함', category: '본식', subCategory: '본식스냅', vendor: '고즈바이(패키지포함)', type: '지출', method: '', deposit: 0, interim: 0, balance: 0, total: 0, completed: true, note: '홀 패키지 포함 내역', subTasks: [] },
+      { id: 'w-22', stage: '3. 웨딩', dueText: '예식 3일 전 잔금', category: '본식', subCategory: '서브스냅', vendor: '오브로제', type: '지출', method: '현금', deposit: 100000, interim: 0, balance: 110000, total: 210000, completed: false, note: '블로그 후기 2만원 할인 총 19만원, 예식3일전 잔금', subTasks: [{ id: 'st-316', text: '예약금 100,000원 입금 완료', done: true }, { id: 'st-318', text: '예식 3일 전 잔금 입금', done: false }] },
+      { id: 'w-23', stage: '3. 웨딩', dueText: '27.03.24 (예식주 수요일)', category: '본식', subCategory: 'DVD', vendor: '메모픽쳐스', type: '지출', method: '현금', deposit: 200000, interim: 0, balance: 700000, total: 900000, completed: false, note: '270324 잔금지불(블로그후기 2만원, 제로페이 10% 캐시백)', subTasks: [{ id: 'st-319', text: '예약금 200,000원 입금 완료', done: true }, { id: 'st-320', text: '2027.03.24(수) 제로페이 잔금 70만원 결제', done: false }] },
+      { id: 'w-24', stage: '3. 웨딩', dueText: '예식 1~2개월 전', category: '기타', subCategory: '청첩장 (종이 · 모바일)', vendor: '', type: '지출', method: '', deposit: 0, interim: 0, balance: 0, total: 0, completed: false, note: '종이 청첩장 인쇄 수량 확정 + 모바일 청첩장 제작', subTasks: [] },
+      { id: 'w-25', stage: '4. 신혼여행', dueText: '출국 전 준비', category: '신혼여행', subCategory: '신혼여행 준비물 · 경비', vendor: '', type: '지출', method: '', deposit: 0, interim: 0, balance: 0, total: 0, completed: false, note: '항공권, 숙소, 여행자보험, 환전 및 준비물 체크', subTasks: [] }
+    ];
+
+    const INITIAL_SALARY_DATA = {
+      2025: {
+        p1: [4178150, 5306640, 4407480, 4814150, 4380933, 3976940, 4183420, 4127150, 4190550, 4182370, 4498320, 4328220],
+        p2: [3757290, 4069960, 6272100, 2908590, 3009320, 6811138, 7954568, 3438398, 7627106, 4095956, 4271006, 7872816],
+        p1Bonus: Array(12).fill(0),
+        p1OpiCash: 0, p1Opi2Price: 0, p1Opi2Shares: 0, p1Opi2Stock: 0, p2Bonus: 0, bonusMemo: '',
+        memos: Array(12).fill('')
+      },
+      2026: {
+        p1: [4653890, 4598660, 4283330, 4370550, 4186830, 5758870, 5029800, 4666810, 4333000, 4661930, 4934390, 4858460],
+        p2: [3945058, 4300468, 6748368, 3857828, 4931778, 7574088, 3863128, 3462636, 12033152, 5255426, 3903446, null],
+        p1Bonus: Array(12).fill(0),
+        p1OpiCash: 0, p1Opi2Price: 0, p1Opi2Shares: 0, p1Opi2Stock: 0, p2Bonus: 0, bonusMemo: '',
+        memos: Array(12).fill('')
+      }
+    };
+
+    // =========================================================================
+    // 2. STATE & STORAGE
+    // =========================================================================
+    let activeWorkspace = 'wedding';
+    let items = [];
+    let selectedCategory = '전체';
+    let selectedStage = '1. 사전준비';
+    let activeTab = 'checklist';
+    let collapsedStages = { '1. 사전준비': false, '2. 촬영': false, '3. 웨딩': false, '4. 신혼여행': false };
+    let isUpcomingCollapsed = false;
+    let compactMode = false;
+    let modalSubTasks = [];
+    let parsedExcelRows = [];
+    let pendingConfirmAction = null;
+
+    let salaryData = null;
+    let selectedSalaryYear = 2026;
+
+    function inferStageFromCategory(cat) {
+      if (['상견례', '양가 가족', '기타'].includes(cat)) return '1. 사전준비';
+      if (['촬영'].includes(cat)) return '2. 촬영';
+      if (['예물', '식장', '예복', '본식'].includes(cat)) return '3. 웨딩';
+      if (['신혼여행'].includes(cat)) return '4. 신혼여행';
+      return '3. 웨딩';
+    }
+
+    function normalizeItem(raw, idx = 0) {
+      return {
+        id: raw.id || `w-${Date.now()}-${idx}`,
+        stage: raw.stage === '5. 신혼여행' ? '4. 신혼여행' : (raw.stage || inferStageFromCategory(raw.category)),
+        dueText: raw.dueText || '',
+        category: raw.category || '기타',
+        subCategory: raw.subCategory || '세부항목',
+        vendor: raw.vendor || '',
+        type: raw.type === '수익' ? '수익' : '지출',
+        method: raw.method || '',
+        deposit: Number(raw.deposit) || 0,
+        interim: Number(raw.interim) || 0,
+        balance: Number(raw.balance) || 0,
+        total: Number(raw.total) || 0,
+        completed: Boolean(raw.completed),
+        note: raw.note || '',
+        subTasks: Array.isArray(raw.subTasks) ? raw.subTasks : []
+      };
+    }
+
+    function normalizeYearObj(raw) {
+      const p1Opi2Shares = Number(raw?.p1Opi2Shares) || 0;
+      const p1Opi2Stock = Number(raw?.p1Opi2Stock) || 0;
+      const p1Opi2Price = Number(raw?.p1Opi2Price) || (p1Opi2Shares > 0 && p1Opi2Stock > 0 ? Math.round(p1Opi2Stock / p1Opi2Shares) : 0);
+      return {
+        p1: Array.isArray(raw?.p1) && raw.p1.length === 12 ? raw.p1 : Array(12).fill(null),
+        p2: Array.isArray(raw?.p2) && raw.p2.length === 12 ? raw.p2 : Array(12).fill(null),
+        p1Bonus: Array.isArray(raw?.p1Bonus) && raw.p1Bonus.length === 12 ? raw.p1Bonus.map(v => Number(v) || 0) : Array(12).fill(0),
+        p1OpiCash: Number(raw?.p1OpiCash) || Number(raw?.p1YearEndBonus) || 0,
+        p1Opi2Price,
+        p1Opi2Shares,
+        p1Opi2Stock: p1Opi2Price > 0 && p1Opi2Shares > 0 ? p1Opi2Price * p1Opi2Shares : p1Opi2Stock,
+        p2Bonus: Number(raw?.p2Bonus) || Number(raw?.p2YearEndBonus) || 0,
+        bonusMemo: raw?.bonusMemo || '',
+        memos: Array.isArray(raw?.memos) && raw.memos.length === 12 ? raw.memos : Array(12).fill('')
+      };
+    }
+
+    function loadSalaryState() {
+      const saved = localStorage.getItem(SALARY_STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
+            salaryData = {};
+            Object.keys(parsed).forEach(yr => { salaryData[yr] = normalizeYearObj(parsed[yr]); });
+            const years = Object.keys(salaryData).map(Number).sort((a, b) => a - b);
+            selectedSalaryYear = years.includes(2026) ? 2026 : years[years.length - 1];
+            return;
+          }
+        } catch (e) {}
+      }
+      salaryData = {};
+      Object.keys(INITIAL_SALARY_DATA).forEach(yr => { salaryData[yr] = normalizeYearObj(INITIAL_SALARY_DATA[yr]); });
+      selectedSalaryYear = 2026;
+    }
+
+    async function loadSalaryFromSheet() {
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?type=salary`);
+        const data = await res.json();
+        if (data && typeof data === 'object' && !Array.isArray(data) && Object.keys(data).length > 0) {
+          salaryData = {};
+          Object.keys(data).forEach(yr => { salaryData[yr] = normalizeYearObj(data[yr]); });
+          try { localStorage.setItem(SALARY_STORAGE_KEY, JSON.stringify(salaryData)); } catch (e) {}
+          const years = Object.keys(salaryData).map(Number).sort((a, b) => a - b);
+          if (!years.includes(selectedSalaryYear)) {
+            selectedSalaryYear = years.includes(2026) ? 2026 : years[years.length - 1];
+          }
+          if (activeWorkspace === 'salary') renderSalaryWorkspace();
+        }
+      } catch (e) {
+        console.error('월급 기록 구글 시트 불러오기 실패:', e);
+      }
+    }
+
+    async function saveSalaryState() {
+      try { localStorage.setItem(SALARY_STORAGE_KEY, JSON.stringify(salaryData)); } catch (e) {}
+      try {
+        await fetch(`${APPS_SCRIPT_URL}?type=salary`, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'salary', data: salaryData })
+        });
+      } catch (e) {
+        console.error('월급 기록 구글 시트 저장 실패:', e);
+      }
+    }
+
+    async function loadState() {
+      try {
+        const response = await fetch(APPS_SCRIPT_URL);
+        const data = await response.json();
+        if (Array.isArray(data) && data.length > 0) {
+          items = data.map((item, i) => normalizeItem(item, i));
+          return;
+        }
+      } catch (e) {
+        console.error('구글 시트 불러오기 실패:', e);
+      }
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            items = parsed.map((item, i) => normalizeItem(item, i));
+            return;
+          }
+        } catch (err) {}
+      }
+      items = JSON.parse(JSON.stringify(INITIAL_ITEMS)).map((item, i) => normalizeItem(item, i));
+    }
+
+    async function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(items)
+        });
+      } catch (e) {
+        console.error('구글 시트 저장 실패:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. FORMATTERS & NAVIGATION HELPERS
+    // =========================================================================
+    function formatNumber(num) { return Number(num || 0).toLocaleString('ko-KR'); }
+    function formatCurrency(num, showZero = false) {
+      const val = Number(num) || 0;
+      if (val === 0 && !showZero) return '-';
+      return `${val.toLocaleString('ko-KR')}원`;
+    }
+    function formatKoreanUnit(num) {
+      const val = Number(num) || 0;
+      if (val <= 0) return '';
+      const man = Math.floor(val / 10000), rest = val % 10000;
+      if (man > 0 && rest > 0) return `${man.toLocaleString()}만 ${rest.toLocaleString()}원`;
+      if (man > 0) return `${man.toLocaleString()}만 원`;
+      return `${rest.toLocaleString()}원`;
+    }
+    function formatManShort(num) {
+      const val = Number(num) || 0;
+      if (val <= 0) return '0';
+      return `${Math.round(val / 10000).toLocaleString()}만`;
+    }
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+    function getCategoryBadgeStyle(category) {
+      const map = {
+        '상견례': 'bg-purple-50 text-purple-700 border-purple-200',
+        '식장': 'bg-rose-50 text-rose-700 border-rose-200',
+        '예복': 'bg-sky-50 text-sky-700 border-sky-200',
+        '촬영': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        '예물': 'bg-amber-50 text-amber-800 border-amber-200',
+        '본식': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        '양가 가족': 'bg-orange-50 text-orange-700 border-orange-200',
+        '신혼여행': 'bg-cyan-50 text-cyan-700 border-cyan-200',
+        '기타': 'bg-stone-100 text-stone-700 border-stone-200'
+      };
+      return map[category] || 'bg-stone-100 text-stone-700 border-stone-200';
+    }
+    function getNetWeddingExpense() {
+      const exp = items.filter(i => i.type !== '수익').reduce((s, i) => s + (Number(i.total) || 0), 0);
+      const inc = items.filter(i => i.type === '수익').reduce((s, i) => s + (Number(i.total) || 0), 0);
+      return Math.max(0, exp - inc);
+    }
+
+    function initWeddingDate() {
+      const input = document.getElementById('weddingDateInput');
+      if (!input) return;
+      const savedDate = localStorage.getItem(DATE_STORAGE_KEY);
+      if (savedDate) input.value = savedDate;
+      updateDDayDisplay(input.value);
+      input.addEventListener('change', e => {
+        localStorage.setItem(DATE_STORAGE_KEY, e.target.value);
+        updateDDayDisplay(e.target.value);
+      });
+    }
+    function updateDDayDisplay(dateStr) {
+      const badge = document.getElementById('ddayBadge');
+      if (!badge) return;
+      if (!dateStr) { badge.textContent = '미정'; return; }
+      const target = new Date(dateStr + 'T00:00:00');
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diff = Math.round((target - today) / 86400000);
+      badge.textContent = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-Day ♥' : `D+${Math.abs(diff)}`;
+    }
+
+    function switchWorkspace(ws) {
+      activeWorkspace = ws;
+      const wEl = document.getElementById('weddingWorkspace');
+      const sEl = document.getElementById('salaryWorkspace');
+      const wAct = document.getElementById('weddingHeaderActions');
+      const sAct = document.getElementById('salaryHeaderActions');
+      const wBtn = document.getElementById('wsBtn-wedding');
+      const sBtn = document.getElementById('wsBtn-salary');
+      const sub = document.getElementById('headerSubtitle');
+      const activeCls = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-white text-stone-900 shadow-xs';
+      const inactiveCls = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-stone-600 hover:text-stone-900';
+
+      if (ws === 'salary') {
+        wEl.classList.add('hidden'); sEl.classList.remove('hidden');
+        wAct.classList.add('hidden'); sAct.classList.remove('hidden');
+        wBtn.className = inactiveCls; sBtn.className = activeCls;
+        if (sub) sub.textContent = '실수령액 · TAI · 연말 OPI 기록 및 연도별 비교';
+        renderSalaryWorkspace();
+      } else {
+        sEl.classList.add('hidden'); wEl.classList.remove('hidden');
+        sAct.classList.add('hidden'); wAct.classList.remove('hidden');
+        sBtn.className = inactiveCls; wBtn.className = activeCls;
+        if (sub) sub.textContent = '단계별 결혼 준비 할 일 체크 · 잔금 일정 관리 · 구글 시트 연동';
+        refreshAll();
+      }
+    }
+
+    function switchViewTab(tabName) {
+      activeTab = tabName;
+      const b1 = document.getElementById('tabBtn-checklist');
+      const b2 = document.getElementById('tabBtn-timeline');
+      const act = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-stone-900 shadow-xs';
+      const inact = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-stone-600 hover:text-stone-900';
+      if (b1) b1.className = tabName === 'checklist' ? act : inact;
+      if (b2) b2.className = tabName === 'timeline' ? act : inact;
+      renderList();
+    }
+
+    function selectStageTab(stageName) {
+      selectedStage = stageName;
+      if (activeTab !== 'checklist') switchViewTab('checklist');
+      else renderList();
+    }
+
+    function toggleCompactMode() { compactMode = !compactMode; renderList(); }
+    function toggleUpcomingSection() {
+      isUpcomingCollapsed = !isUpcomingCollapsed;
+      document.getElementById('upcomingPaymentsBody')?.classList.toggle('hidden', isUpcomingCollapsed);
+      const chev = document.getElementById('upcomingChevron');
+      if (chev) chev.classList.toggle('-rotate-90', isUpcomingCollapsed);
+      const txt = document.getElementById('upcomingToggleText');
+      if (txt) txt.textContent = isUpcomingCollapsed ? '펼치기' : '숨기기';
+    }
+    function toggleQuickAddForm(itemId) {
+      const box = document.getElementById(`quickSubBox-${itemId}`);
+      if (!box) return;
+      const hidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden', !hidden);
+      if (hidden) document.getElementById(`quickSubInput-${itemId}`)?.focus();
+    }
+
+    function renderSummary() {
+      let totalExpense = 0, expenseCount = 0, unpricedCount = 0;
+      let totalIncome = 0, incomeCount = 0, incomeReceived = 0, incomePending = 0;
+      let completedPaid = 0, partialPaid = 0, remCash = 0, remOther = 0, unpaidCount = 0;
+      let completedMain = 0, totalSubs = 0, completedSubs = 0;
+
+      items.forEach(item => {
+        const t = Number(item.total) || 0, d = Number(item.deposit) || 0, im = Number(item.interim) || 0;
+        if (item.completed) completedMain++;
+        if (Array.isArray(item.subTasks)) {
+          totalSubs += item.subTasks.length;
+          completedSubs += item.subTasks.filter(s => s.done).length;
+        }
+        if (item.type === '수익') {
+          incomeCount++; totalIncome += t;
+          if (item.completed) incomeReceived += t; else incomePending += t;
+        } else {
+          expenseCount++; totalExpense += t;
+          if (t === 0) unpricedCount++;
+          if (item.completed) completedPaid += t;
+          else {
+            unpaidCount++;
+            const p = d + im; partialPaid += p;
+            const rem = Math.max(0, t - p);
+            if (item.method && item.method.includes('현금')) remCash += rem; else remOther += rem;
+          }
+        }
+      });
+
+      const net = totalExpense - totalIncome;
+      const paidSoFar = completedPaid + partialPaid;
+      const remTotal = remCash + remOther;
+      const paidRatio = totalExpense > 0 ? Math.min(100, Math.round((paidSoFar / totalExpense) * 100)) : 0;
+      const totalUnits = items.length + totalSubs;
+      const prepRatio = totalUnits > 0 ? Math.round(((completedMain + completedSubs) / totalUnits) * 100) : 0;
+
+      document.getElementById('prepProgressPercent').textContent = `${prepRatio}%`;
+      document.getElementById('prepProgressBar').style.width = `${prepRatio}%`;
+      document.getElementById('prepMainItemStats').textContent = `주요 항목: ${completedMain} / ${items.length} 완료`;
+      document.getElementById('prepSubTaskStats').textContent = `세부 할 일: ${completedSubs} / ${totalSubs} 완료`;
+
+      document.getElementById('summaryNetExpense').textContent = `${formatNumber(net)}원`;
+      document.getElementById('paidPercentBadge').textContent = `납부 ${paidRatio}%`;
+      document.getElementById('paidProgressBar').style.width = `${paidRatio}%`;
+
+      document.getElementById('summaryTotalExpense').textContent = `${formatNumber(totalExpense)}원`;
+      document.getElementById('expenseCountBadge').textContent = `${expenseCount}건`;
+      document.getElementById('summaryUnpricedNote').textContent = unpricedCount > 0 ? `금액 미정(0원) ${unpricedCount}건 포함` : '모든 항목 금액 입력됨';
+
+      document.getElementById('summaryTotalIncome').textContent = `-${formatNumber(totalIncome)}원`;
+      document.getElementById('incomeCountBadge').textContent = `${incomeCount}건`;
+      document.getElementById('summaryIncomeBreakdown').textContent = `수령완료 ${formatNumber(incomeReceived)}원 · 예정 ${formatNumber(incomePending)}원`;
+
+      document.getElementById('summaryPaidAmount').textContent = `${formatNumber(paidSoFar)}원`;
+      document.getElementById('summaryPaidBreakdown').textContent = `완납 ${formatNumber(completedPaid)}원 + 계약·중도 ${formatNumber(partialPaid)}원`;
+
+      document.getElementById('summaryRemainingAmount').textContent = `${formatNumber(remTotal)}원`;
+      document.getElementById('unpaidCountBadge').textContent = `미완 ${unpaidCount}건`;
+      document.getElementById('summaryRemainingBreakdown').textContent = `현금 ${formatNumber(remCash)}원 · 카드/기타 ${formatNumber(remOther)}원`;
+
+      const qj = document.getElementById('stageQuickJumpGrid');
+      if (qj) {
+        qj.innerHTML = STAGE_ORDER.map(s => {
+          const list = items.filter(i => (i.stage || inferStageFromCategory(i.category)) === s);
+          const done = list.filter(i => i.completed).length;
+          const pct = list.length > 0 ? Math.round((done / list.length) * 100) : 0;
+          const th = STAGE_THEMES[s];
+          return `<button type="button" onclick="selectStageTab('${escapeHTML(s)}')" class="text-left p-2.5 rounded-2xl bg-ivory/80 hover:bg-sand/80 border border-champagne transition cursor-pointer">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <span class="text-stone-800">STEP ${th.num} · ${escapeHTML(s.replace(/^\d+\.\s*/, ''))}</span>
+              <span class="text-stone-500 tabular-nums">${done}/${list.length}</span>
+            </div>
+            <div class="w-full h-1.5 bg-stone-200/80 rounded-full mt-1.5 overflow-hidden">
+              <div class="${th.barColor} h-1.5 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+          </button>`;
+        }).join('');
+      }
+    }
+
+    function renderCategoryBar() {
+      const container = document.getElementById('categoryFilterBar');
+      const totals = {}; let allSum = 0;
+      items.forEach(item => {
+        const c = item.category || '기타';
+        if (!totals[c]) totals[c] = { expense: 0, count: 0 };
+        totals[c].count++;
+        if (item.type === '지출') { totals[c].expense += Number(item.total) || 0; allSum += Number(item.total) || 0; }
+      });
+      const cats = ['전체', ...Object.keys(totals)];
+      if (!cats.includes(selectedCategory)) selectedCategory = '전체';
+      container.innerHTML = cats.map(c => {
+        const sel = selectedCategory === c;
+        return `<button type="button" onclick="selectedCategory='${escapeHTML(c)}';renderCategoryBar();renderList();" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${sel ? 'bg-stone-900 text-white border-stone-900 shadow-xs' : 'bg-ivory hover:bg-sand text-stone-700 border-champagne'}">
+          <span>${escapeHTML(c)}</span>
+          <span class="${sel ? 'text-stone-300' : 'text-stone-400'} font-normal tabular-nums">${formatNumber(c === '전체' ? allSum : totals[c].expense)}원 (${c === '전체' ? items.length : totals[c].count})</span>
+        </button>`;
+      }).join('');
+    }
+
+    function getFilteredItems() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const st = document.getElementById('statusFilter').value;
+      const ty = document.getElementById('typeFilter').value;
+      const md = document.getElementById('methodFilter').value;
+      return items.filter(item => {
+        if (selectedCategory !== '전체' && item.category !== selectedCategory) return false;
+        if (st === 'paid' && !item.completed) return false;
+        if (st === 'unpaid' && item.completed) return false;
+        if (ty !== 'all' && item.type !== ty) return false;
+        if (md !== 'all') {
+          if (md === '기타') { if (item.method.includes('현금') || item.method.includes('카드')) return false; }
+          else if (!item.method.includes(md)) return false;
+        }
+        if (q && !`${item.category} ${item.subCategory} ${item.vendor} ${item.note} ${item.method}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderList() {
+      const filtered = getFilteredItems();
+      const cl = document.getElementById('checklistViewContainer');
+      const tl = document.getElementById('timelineViewContainer');
+      const em = document.getElementById('emptyState');
+      document.getElementById('filteredResultCount').textContent = `표시중 ${filtered.length}개 / 전체 ${items.length}개`;
+      cl.classList.add('hidden'); tl.classList.add('hidden');
+      if (filtered.length === 0) { em.classList.remove('hidden'); return; }
+      em.classList.add('hidden');
+      if (activeTab === 'timeline') { tl.classList.remove('hidden'); renderTimelineView(filtered); }
+      else { cl.classList.remove('hidden'); renderChecklistView(filtered); }
+    }
+
+    function renderChecklistView(filtered) {
+      const container = document.getElementById('checklistViewContainer');
+      const map = {};
+      STAGE_ORDER.forEach(s => map[s] = []);
+      filtered.forEach(i => {
+        const s = i.stage || inferStageFromCategory(i.category);
+        if (!map[s]) map[s] = [];
+        map[s].push(i);
+      });
+
+      const allStages = STAGE_ORDER.filter(s => map[s] !== undefined);
+      if (!allStages.includes(selectedStage)) {
+        selectedStage = allStages.find(s => map[s].length > 0) || allStages[0] || '1. 사전준비';
+      }
+
+      const activeList = map[selectedStage] || [];
+      const activeDone = activeList.filter(i => i.completed).length;
+      const activePct = activeList.length > 0 ? Math.round((activeDone / activeList.length) * 100) : 0;
+      const activeTh = STAGE_THEMES[selectedStage] || { num: '•', badgeBg: 'bg-stone-100 text-stone-700 border-stone-200', headerBg: 'bg-ivory', barColor: 'bg-stone-500' };
+      const activeExp = activeList.filter(i => i.type === '지출').reduce((a, c) => a + (Number(c.total) || 0), 0);
+      const activeInc = activeList.filter(i => i.type === '수익').reduce((a, c) => a + (Number(c.total) || 0), 0);
+
+      // Left Vertical Step Sidebar
+      const sidebarHtml = `
+        <aside class="w-full lg:w-72 xl:w-80 shrink-0 space-y-2.5 lg:sticky lg:top-36 self-start z-10">
+          <div class="luxury-card rounded-3xl p-3 sm:p-4 space-y-2">
+            <div class="px-2 pb-1.5 border-b border-sand flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-stone-500">준비 단계</span>
+              <span class="text-[11px] font-semibold text-stone-400">STEP 클릭</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              ${allStages.map(stageName => {
+                const list = map[stageName] || [];
+                const done = list.filter(i => i.completed).length;
+                const pct = list.length > 0 ? Math.round((done / list.length) * 100) : 0;
+                const exp = list.filter(i => i.type === '지출').reduce((a, c) => a + (Number(c.total) || 0), 0);
+                const th = STAGE_THEMES[stageName] || { num: '•', badgeBg: 'bg-stone-100 text-stone-700 border-stone-200', barColor: 'bg-stone-500' };
+                const isSelected = stageName === selectedStage;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectStageTab('${escapeHTML(stageName)}')"
+                    class="w-full text-left p-3.5 rounded-2xl border transition cursor-pointer ${
+                      isSelected
+                        ? 'bg-stone-900 text-white border-stone-900 shadow-md'
+                        : 'bg-ivory/70 hover:bg-sand/80 text-stone-800 border-champagne'
+                    }"
+                  >
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md border ${
+                        isSelected ? 'bg-white/15 text-white border-white/20' : th.badgeBg
+                      }">STEP ${th.num}</span>
+                      <span class="text-xs font-bold tabular-nums ${isSelected ? 'text-stone-300' : 'text-stone-500'}">${done}/${list.length}</span>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between gap-2">
+                      <span class="text-sm font-extrabold truncate">${escapeHTML(stageName.replace(/^\d+\.\s*/, ''))}</span>
+                      <span class="text-xs ${isSelected ? 'text-rose-300' : 'text-stone-400'}">›</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full mt-2 overflow-hidden ${isSelected ? 'bg-white/15' : 'bg-stone-200/80'}">
+                      <div class="${isSelected ? 'bg-rose-400' : th.barColor} h-1.5 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+                    </div>
+                    <div class="mt-1.5 text-[11px] font-semibold tabular-nums ${isSelected ? 'text-stone-300' : 'text-stone-500'}">
+                      지출 ${formatCurrency(exp, true)}
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </aside>
+      `;
+
+      // Right Detail Content for Selected Step Only
+      const bodyHtml = activeList.length === 0
+        ? `<div class="p-10 text-center text-sm text-stone-400 bg-ivory/40">
+            이 단계에 조건에 맞는 항목이 없습니다.
+          </div>`
+        : compactMode
+          ? `<div class="p-3 sm:p-4 space-y-2 bg-ivory/40">${activeList.map(item => {
+              const total = Number(item.total) || 0;
+              const rem = item.type === '수익' ? total : Math.max(0, total - (Number(item.deposit) || 0) - (Number(item.interim) || 0));
+              const isInc = item.type === '수익';
+              return `<div class="item-card-3d rounded-2xl px-4 py-3 flex items-center justify-between gap-3 ${item.completed ? 'opacity-65' : ''}">
+                <div class="flex items-center gap-3 min-w-0">
+                  <input type="checkbox" ${item.completed ? 'checked' : ''} onchange="toggleCompleted('${item.id}')" class="w-4 h-4 accent-rose-500 cursor-pointer shrink-0" />
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${getCategoryBadgeStyle(item.category)} shrink-0">${escapeHTML(item.category)}</span>
+                  <span class="text-sm font-bold truncate ${item.completed ? 'line-through text-stone-400' : 'text-stone-900'}">${escapeHTML(item.subCategory)}</span>
+                  ${item.vendor ? `<span class="hidden sm:inline text-xs text-stone-400 truncate">· ${escapeHTML(item.vendor)}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-xs sm:text-sm font-extrabold tabular-nums ${isInc ? 'text-sage-600' : !item.completed && rem > 0 ? 'text-amber-700' : 'text-stone-800'}">
+                    ${total === 0 ? '미정' : isInc ? `+${formatNumber(total)}원` : !item.completed && rem > 0 ? `잔금 ${formatNumber(rem)}원` : `${formatNumber(total)}원`}
+                  </span>
+                  <button type="button" onclick="openItemModal('${item.id}')" class="p-1.5 text-stone-400 hover:text-stone-800 hover:bg-sand rounded-lg cursor-pointer">✎</button>
+                </div>
+              </div>`;
+            }).join('')}</div>`
+          : `<div class="p-3 sm:p-5 space-y-3 bg-ivory/40">${activeList.map(item => {
+              const subs = item.subTasks || [];
+              const total = Number(item.total) || 0;
+              const paid = (Number(item.deposit) || 0) + (Number(item.interim) || 0);
+              const rem = item.type === '수익' ? total : Math.max(0, total - paid);
+              const isInc = item.type === '수익';
+              const hasRem = !item.completed && !isInc && rem > 0;
+              return `<div class="item-card-3d rounded-2xl p-4 sm:p-5 border-l-4 ${item.completed ? 'border-l-sage-600 opacity-80' : hasRem ? 'border-l-amber-400' : 'border-l-stone-200'}">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div class="flex items-start gap-3 flex-1 min-w-0">
+                    <input type="checkbox" ${item.completed ? 'checked' : ''} onchange="toggleCompleted('${item.id}')" class="mt-1 w-4.5 h-4.5 accent-rose-500 rounded cursor-pointer shrink-0" />
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${getCategoryBadgeStyle(item.category)}">${escapeHTML(item.category)}</span>
+                        <h4 class="text-sm sm:text-base font-extrabold ${item.completed ? 'line-through text-stone-400' : 'text-stone-900'}">${escapeHTML(item.subCategory)}</h4>
+                        ${item.vendor ? `<span class="text-xs font-medium text-stone-500">· ${escapeHTML(item.vendor)}</span>` : ''}
+                        ${item.dueText ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${item.completed ? 'bg-sage-50 text-sage-700' : 'bg-amber-50 text-amber-800 border border-amber-200'}">${escapeHTML(item.dueText)}</span>` : ''}
+                      </div>
+                      ${item.note ? `<p class="text-xs text-stone-600 mt-2 leading-relaxed whitespace-pre-line bg-ivory border border-champagne/80 rounded-xl px-3 py-2">${escapeHTML(item.note)}</p>` : ''}
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between sm:justify-end gap-3 pl-7 sm:pl-0 shrink-0">
+                    <div class="text-left sm:text-right">
+                      <div class="text-base font-extrabold tabular-nums ${isInc ? 'text-sage-600' : item.completed ? 'text-stone-400' : 'text-stone-900'}">${isInc ? '+' : ''}${formatCurrency(total, true)}</div>
+                      ${hasRem ? `<span class="inline-block text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-md mt-0.5 tabular-nums">잔금 ${formatNumber(rem)}원</span>` : item.method ? `<div class="text-[11px] text-stone-400 mt-0.5">${escapeHTML(item.method)}</div>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <button type="button" onclick="toggleQuickAddForm('${item.id}')" class="px-2 py-1 text-[11px] font-bold text-stone-600 hover:bg-sand rounded-lg cursor-pointer">+ 할 일</button>
+                      <button type="button" onclick="openItemModal('${item.id}')" class="p-1.5 text-stone-400 hover:text-stone-800 hover:bg-sand rounded-lg cursor-pointer" title="수정">✎</button>
+                      <button type="button" onclick="openConfirmModal('delete','${item.id}')" class="p-1.5 text-stone-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer" title="삭제">🗑</button>
+                    </div>
+                  </div>
+                </div>
+                ${subs.length > 0 ? `<div class="mt-3 pl-7 space-y-1.5">${subs.map(st => `<div class="flex items-center justify-between gap-2 text-xs py-1.5 px-3 rounded-xl bg-ivory/80 border border-sand">
+                  <label class="flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
+                    <input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleSubTask('${item.id}','${st.id}')" class="w-3.5 h-3.5 accent-rose-500 cursor-pointer" />
+                    <span class="${st.done ? 'line-through text-stone-400' : 'text-stone-700 font-medium'}">${escapeHTML(st.text)}</span>
+                  </label>
+                  <button type="button" onclick="deleteSubTask('${item.id}','${st.id}')" class="text-stone-400 hover:text-rose-500 px-1 cursor-pointer">✕</button>
+                </div>`).join('')}</div>` : ''}
+                <div id="quickSubBox-${item.id}" class="hidden mt-2.5 pl-7 flex items-center gap-1.5 max-w-lg">
+                  <input type="text" id="quickSubInput-${item.id}" placeholder="세부 할 일 입력 후 Enter..." onkeydown="if(event.key==='Enter'){event.preventDefault();addSubTaskInline('${item.id}');}" class="flex-1 text-xs bg-white border border-champagne rounded-lg px-2.5 py-1.5" />
+                  <button type="button" onclick="addSubTaskInline('${item.id}')" class="btn-3d-dark text-xs font-bold text-white px-3 py-1.5 rounded-lg cursor-pointer">추가</button>
+                </div>
+              </div>`;
+            }).join('')}</div>`;
+
+      const detailPanelHtml = `
+        <div class="flex-1 min-w-0 luxury-card rounded-3xl overflow-hidden">
+          <div class="px-5 py-4 ${activeTh.headerBg} border-b border-champagne flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${activeTh.badgeBg}">STEP ${activeTh.num}</span>
+                <h3 class="text-base sm:text-lg font-extrabold text-stone-900">${escapeHTML(selectedStage.replace(/^\d+\.\s*/, ''))}</h3>
+                <span class="text-xs font-bold tabular-nums text-stone-500">(${activeDone}/${activeList.length} 완료 · ${activePct}%)</span>
+              </div>
+              <p class="text-xs text-stone-500 mt-1">${escapeHTML(STAGE_SUBTITLES[selectedStage] || '')}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="text-xs font-semibold text-stone-600 tabular-nums bg-white/90 border border-champagne px-2.5 py-1.5 rounded-xl">
+                지출 <span class="font-extrabold text-stone-900">${formatCurrency(activeExp, true)}</span>${activeInc > 0 ? ` <span class="text-sage-600 font-bold">(+${formatNumber(activeInc)}원)</span>` : ''}
+              </div>
+              <button type="button" onclick="toggleCompactMode()" class="btn-3d-light px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${compactMode ? 'text-rose-600' : 'text-stone-700'}">
+                ${compactMode ? '📖 상세 보기' : '⚡ 한눈에 보기'}
+              </button>
+            </div>
+          </div>
+          ${bodyHtml}
+        </div>
+      `;
+
+      container.innerHTML = `<div class="flex flex-col lg:flex-row gap-4 items-start">${sidebarHtml}${detailPanelHtml}</div>`;
+    }
+
+    function renderTimelineView(filtered) {
+      const container = document.getElementById('timelineViewContainer');
+      const unpaid = filtered.filter(i => !i.completed);
+      const paid = filtered.filter(i => i.completed);
+      const card = (item, done) => {
+        const total = Number(item.total) || 0;
+        const rem = item.type === '수익' ? total : Math.max(0, total - (Number(item.deposit) || 0) - (Number(item.interim) || 0));
+        return `<div class="relative pl-7 pb-5 border-l-2 ${done ? 'border-sage-200' : 'border-rose-300'} last:pb-0">
+          <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2 border-white ${done ? 'bg-sage-600' : 'bg-rose-500'} shadow-xs"></span>
+          <div class="item-card-3d rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${done ? 'bg-sage-50 text-sage-700' : 'bg-amber-50 text-amber-800 border border-amber-200'}">${escapeHTML(item.dueText || (done ? '정산 완료' : '일정 미정'))}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${getCategoryBadgeStyle(item.category)}">${escapeHTML(item.category)}</span>
+              </div>
+              <h4 class="text-base font-extrabold text-stone-900">${escapeHTML(item.subCategory)}${item.vendor ? ` <span class="text-sm font-normal text-stone-500">· ${escapeHTML(item.vendor)}</span>` : ''}</h4>
+              ${item.note ? `<p class="text-xs text-stone-500 whitespace-pre-line">${escapeHTML(item.note)}</p>` : ''}
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+              <div class="text-right">
+                <div class="text-[11px] text-stone-400">${done ? '총 결제액' : '남은 잔금'}</div>
+                <div class="text-base font-extrabold tabular-nums ${item.type === '수익' ? 'text-sage-600' : done ? 'text-stone-400' : 'text-amber-700'}">${item.type === '수익' ? '+' : ''}${formatCurrency(done ? total : rem, true)}</div>
+              </div>
+              <button type="button" onclick="toggleCompleted('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${done ? 'btn-3d-light text-stone-600' : 'bg-sage-600 text-white'}">${done ? '취소' : '✓ 완료'}</button>
+            </div>
+          </div>
+        </div>`;
+      };
+      container.innerHTML = `<div class="luxury-card rounded-3xl p-5 space-y-6">
+        <div><h3 class="text-sm font-extrabold text-stone-900 mb-4">● 진행 예정 · 잔금 결제 (${unpaid.length}건)</h3><div class="ml-2">${unpaid.length ? unpaid.map(i => card(i, false)).join('') : '<p class="text-sm text-stone-400 text-center py-4">미완료 일정이 없습니다! 🎉</p>'}</div></div>
+        ${paid.length ? `<div class="pt-4 border-t border-sand"><h3 class="text-sm font-extrabold text-stone-500 mb-4">● 완료 (${paid.length}건)</h3><div class="ml-2">${paid.map(i => card(i, true)).join('')}</div></div>` : ''}
+      </div>`;
+    }
+
+    function renderUpcomingPayments() {
+      const container = document.getElementById('upcomingPaymentsList');
+      const uncompleted = items.filter(i => !i.completed && (Number(i.total) > 0 || i.note));
+      document.getElementById('upcomingCountBadge').textContent = `${uncompleted.length}건`;
+      if (!uncompleted.length) { container.innerHTML = '<div class="col-span-full text-center py-4 text-stone-400">모든 결제가 완료되었습니다! 🎉</div>'; return; }
+      container.innerHTML = uncompleted.map(item => {
+        const rem = item.type === '수익' ? Number(item.total) || 0 : Math.max(0, (Number(item.total) || 0) - (Number(item.deposit) || 0) - (Number(item.interim) || 0));
+        return `<div class="flex items-start justify-between gap-2.5 p-3.5 rounded-2xl bg-ivory border border-champagne">
+          <div class="min-w-0">
+            <div class="font-bold text-stone-900 truncate">${escapeHTML(item.subCategory)} ${item.vendor ? `<span class="text-stone-400 font-normal">(${escapeHTML(item.vendor)})</span>` : ''}</div>
+            <p class="text-[11px] text-stone-500 mt-1 line-clamp-2">${escapeHTML(item.note || item.category)}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="font-extrabold tabular-nums ${item.type === '수익' ? 'text-sage-600' : 'text-amber-700'}">${rem > 0 ? (item.type === '수익' ? '+' : '') + formatNumber(rem) + '원' : '금액미정'}</span>
+            <span class="block text-[10px] text-stone-400 mt-0.5">${escapeHTML(item.method || '수단미정')}</span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function refreshAll() { renderSummary(); renderCategoryBar(); renderList(); renderUpcomingPayments(); }
+
+    function toggleCompleted(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      item.completed = !item.completed;
+      saveState(); refreshAll();
+      showToast(`'${item.subCategory}' ${item.completed ? '완료' : '미완료'}로 변경되었습니다.`);
+    }
+    function toggleSubTask(id, sid) {
+      const st = items.find(i => i.id === id)?.subTasks?.find(s => s.id === sid);
+      if (!st) return;
+      st.done = !st.done; saveState(); refreshAll();
+    }
+    function addSubTaskInline(id) {
+      const input = document.getElementById(`quickSubInput-${id}`);
+      const text = input?.value.trim(); if (!text) return;
+      const item = items.find(i => i.id === id); if (!item) return;
+      if (!Array.isArray(item.subTasks)) item.subTasks = [];
+      item.subTasks.push({ id: 'st-' + Date.now(), text, done: false });
+      saveState(); refreshAll(); showToast('세부 할 일이 추가되었습니다.');
+    }
+    function deleteSubTask(id, sid) {
+      const item = items.find(i => i.id === id); if (!item) return;
+      item.subTasks = (item.subTasks || []).filter(s => s.id !== sid);
+      saveState(); refreshAll();
+    }
+    function clearSearch() { document.getElementById('searchInput').value = ''; document.getElementById('clearSearchBtn').classList.add('hidden'); renderList(); }
+    function resetFilters() {
+      selectedCategory = '전체'; document.getElementById('searchInput').value = ''; document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('statusFilter').value = 'all'; document.getElementById('typeFilter').value = 'all'; document.getElementById('methodFilter').value = 'all';
+      refreshAll();
+    }
+
+    // Summary Detail Modal
+    function openSummaryDetailModal(type) {
+      const modal = document.getElementById('summaryDetailModal');
+      const row = (item, amt, pill, sub = '', isInc = false) => `
+        <div onclick="closeSummaryDetailModal();openItemModal('${item.id}');" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-ivory hover:bg-sand/70 border border-champagne cursor-pointer">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${getCategoryBadgeStyle(item.category)}">${escapeHTML(item.category)}</span>
+              <span class="text-xs sm:text-sm font-bold text-stone-900 truncate">${escapeHTML(item.subCategory)}</span>
+            </div>
+            ${sub ? `<p class="text-[11px] text-stone-500 mt-0.5 truncate">${escapeHTML(sub)}</p>` : ''}
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-xs sm:text-sm font-extrabold tabular-nums ${isInc ? 'text-sage-600' : 'text-stone-900'}">${isInc ? '-' : ''}${formatNumber(amt)}원</div>
+            <div>${pill}</div>
+          </div>
+        </div>`;
+
+      let badge = '', title = '', sub = '', label = '합계 금액', val = '0원', html = '';
+      if (type === 'net') {
+        const exp = items.filter(i => i.type !== '수익');
+        const inc = items.filter(i => i.type === '수익');
+        const es = exp.reduce((s, i) => s + (Number(i.total) || 0), 0);
+        const is = inc.reduce((s, i) => s + (Number(i.total) || 0), 0);
+        badge = '실질 순 지출액'; title = '실질 순 지출액 구성 내역'; sub = `총 지출(${formatNumber(es)}원) - 총 수익(${formatNumber(is)}원)`; val = `${formatNumber(es - is)}원`;
+        html = exp.filter(i => Number(i.total) > 0).map(i => row(i, i.total, '<span class="text-[10px] text-stone-500">지출</span>')).join('') +
+               inc.map(i => row(i, i.total, '<span class="text-[10px] text-sage-700">수익 차감</span>', '', true)).join('');
+      } else if (type === 'expense') {
+        const exp = items.filter(i => i.type !== '수익');
+        badge = '총 예상 지출'; title = `총 예상 지출 (${exp.length}건)`; val = `${formatNumber(exp.reduce((s, i) => s + (Number(i.total) || 0), 0))}원`;
+        html = exp.map(i => row(i, i.total, i.completed ? '<span class="text-[10px] text-sage-700">완료</span>' : '<span class="text-[10px] text-amber-700">진행중</span>')).join('');
+      } else if (type === 'income') {
+        const inc = items.filter(i => i.type === '수익');
+        badge = '총 수익(환급)'; title = `총 수익 내역 (${inc.length}건)`; val = `-${formatNumber(inc.reduce((s, i) => s + (Number(i.total) || 0), 0))}원`;
+        html = inc.map(i => row(i, i.total, i.completed ? '<span class="text-[10px] text-sage-700">수령완료</span>' : '<span class="text-[10px] text-amber-700">예정</span>', i.note, true)).join('');
+      } else if (type === 'paid') {
+        let sum = 0; const arr = [];
+        items.forEach(i => {
+          if (i.type === '수익') return;
+          const p = i.completed ? Number(i.total) || 0 : (Number(i.deposit) || 0) + (Number(i.interim) || 0);
+          if (p > 0) { sum += p; arr.push(row(i, p, i.completed ? '<span class="text-[10px] text-sage-700">완납</span>' : '<span class="text-[10px] text-sky-700">계약·중도</span>')); }
+        });
+        badge = '납부 완료 금액'; title = `기납부 금액 (${arr.length}건)`; val = `${formatNumber(sum)}원`; html = arr.join('');
+      } else {
+        let sum = 0; const arr = [];
+        items.forEach(i => {
+          if (i.type === '수익' || i.completed) return;
+          const rem = Math.max(0, (Number(i.total) || 0) - (Number(i.deposit) || 0) - (Number(i.interim) || 0));
+          sum += rem; arr.push(row(i, rem, `<span class="text-[10px] text-amber-800">${escapeHTML(i.method || '수단미정')}</span>`, i.dueText));
+        });
+        badge = '남은 결제 잔금'; title = `남은 결제 잔금 (${arr.length}건)`; val = `${formatNumber(sum)}원`; html = arr.join('');
+      }
+      document.getElementById('summaryDetailBadge').textContent = badge;
+      document.getElementById('summaryDetailTitle').textContent = title;
+      document.getElementById('summaryDetailSubtitle').textContent = sub;
+      document.getElementById('summaryDetailTotalLabel').textContent = label;
+      document.getElementById('summaryDetailTotalValue').textContent = val;
+      document.getElementById('summaryDetailBody').innerHTML = html || '<p class="text-sm text-stone-400 text-center py-6">해당 항목이 없습니다.</p>';
+      modal.classList.remove('hidden');
+    }
+    function closeSummaryDetailModal() { document.getElementById('summaryDetailModal').classList.add('hidden'); }
+
+    // Item Modal (Simplified)
+    function renderModalCategoryChips() {
+      const cur = document.getElementById('formCategory').value || '식장';
+      document.getElementById('modalCategoryChips').innerHTML = QUICK_CATEGORIES.map(cat => `
+        <button type="button" onclick="selectModalCategoryChip('${cat}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${cur === cat ? 'bg-stone-900 text-white border-stone-900 shadow-xs' : 'bg-ivory hover:bg-sand text-stone-700 border-champagne'}">${cat}</button>
+      `).join('');
+    }
+    function selectModalCategoryChip(cat) {
+      document.getElementById('formCategory').value = cat;
+      document.getElementById('formStage').value = inferStageFromCategory(cat);
+      renderModalCategoryChips();
+    }
+    function addQuickAmount(delta) {
+      const el = document.getElementById('formTotal');
+      el.value = Math.max(0, (Number(el.value) || 0) + delta);
+      updateKoreanHints();
+    }
+    function renderModalSubTasks() {
+      const el = document.getElementById('modalSubTaskList');
+      if (!modalSubTasks.length) { el.innerHTML = '<p class="text-[11px] text-stone-400">등록된 세부 할 일이 없습니다.</p>'; return; }
+      el.innerHTML = modalSubTasks.map((st, idx) => `<div class="flex items-center justify-between gap-2 bg-ivory border border-champagne rounded-lg px-2.5 py-1">
+        <label class="flex items-center gap-2 text-xs flex-1 cursor-pointer"><input type="checkbox" ${st.done ? 'checked' : ''} onchange="modalSubTasks[${idx}].done=this.checked;renderModalSubTasks();" class="accent-rose-500" /><span class="${st.done ? 'line-through text-stone-400' : 'text-stone-700'}">${escapeHTML(st.text)}</span></label>
+        <button type="button" onclick="modalSubTasks.splice(${idx},1);renderModalSubTasks();" class="text-stone-400 hover:text-rose-500 text-xs cursor-pointer">✕</button>
+      </div>`).join('');
+    }
+    function addModalSubTask() {
+      const inp = document.getElementById('modalNewSubTaskInput');
+      if (!inp.value.trim()) return;
+      modalSubTasks.push({ id: 'st-' + Date.now(), text: inp.value.trim(), done: false });
+      inp.value = ''; renderModalSubTasks();
+    }
+    function openItemModal(editId = null) {
+      document.getElementById('itemForm').reset();
+      const adv = document.getElementById('itemAdvancedDetails');
+      if (editId) {
+        const item = items.find(i => i.id === editId); if (!item) return;
+        document.getElementById('modalTitle').textContent = '웨딩 항목 수정';
+        document.getElementById('editItemId').value = item.id;
+        Array.from(document.getElementsByName('itemType')).forEach(r => r.checked = r.value === item.type);
+        document.getElementById('formStage').value = item.stage || inferStageFromCategory(item.category);
+        document.getElementById('formDueText').value = item.dueText || '';
+        document.getElementById('formCompleted').checked = Boolean(item.completed);
+        document.getElementById('formCategory').value = item.category || '식장';
+        document.getElementById('formSubCategory').value = item.subCategory || '';
+        document.getElementById('formVendor').value = item.vendor || '';
+        document.getElementById('formMethod').value = item.method || '';
+        document.getElementById('formDeposit').value = item.deposit || 0;
+        document.getElementById('formInterim').value = item.interim || 0;
+        document.getElementById('formBalance').value = item.balance || 0;
+        document.getElementById('formTotal').value = item.total || 0;
+        document.getElementById('formNote').value = item.note || '';
+        modalSubTasks = JSON.parse(JSON.stringify(item.subTasks || []));
+        if (adv) adv.open = true;
+      } else {
+        document.getElementById('modalTitle').textContent = '새 웨딩 항목 추가 (간편 입력)';
+        document.getElementById('editItemId').value = '';
+        const cat = selectedCategory !== '전체' ? selectedCategory : '식장';
+        document.getElementById('formCategory').value = cat;
+        document.getElementById('formStage').value = inferStageFromCategory(cat);
+        document.getElementById('formDeposit').value = 0;
+        document.getElementById('formInterim').value = 0;
+        document.getElementById('formBalance').value = 0;
+        document.getElementById('formTotal').value = 0;
+        modalSubTasks = [];
+        if (adv) adv.open = false;
+      }
+      renderModalCategoryChips(); renderModalSubTasks(); updateCompletedLabel(); updateKoreanHints();
+      document.getElementById('itemModal').classList.remove('hidden');
+    }
+    function closeItemModal() { document.getElementById('itemModal').classList.add('hidden'); }
+    function updateCompletedLabel() {
+      const chk = document.getElementById('formCompleted').checked;
+      const el = document.getElementById('completedLabelText');
+      el.textContent = chk ? '결제 완료' : '진행중';
+      el.className = chk ? 'text-sage-600 font-extrabold' : 'text-stone-700 font-bold';
+    }
+    function updateKoreanHints() {
+      document.getElementById('hintDeposit').textContent = formatKoreanUnit(document.getElementById('formDeposit').value);
+      document.getElementById('hintInterim').textContent = formatKoreanUnit(document.getElementById('formInterim').value);
+      document.getElementById('hintBalance').textContent = formatKoreanUnit(document.getElementById('formBalance').value);
+      document.getElementById('hintTotal').textContent = formatKoreanUnit(document.getElementById('formTotal').value);
+    }
+    function autoSyncTotalFromParts() {
+      document.getElementById('formTotal').value = (Number(document.getElementById('formDeposit').value) || 0) + (Number(document.getElementById('formInterim').value) || 0) + (Number(document.getElementById('formBalance').value) || 0);
+    }
+    function calcTotalFromParts() { autoSyncTotalFromParts(); updateKoreanHints(); }
+    function calcBalanceFromTotal() {
+      document.getElementById('formBalance').value = Math.max(0, (Number(document.getElementById('formTotal').value) || 0) - (Number(document.getElementById('formDeposit').value) || 0) - (Number(document.getElementById('formInterim').value) || 0));
+      updateKoreanHints();
+    }
+    function handleSaveItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editItemId').value;
+      const payload = {
+        stage: document.getElementById('formStage').value || '3. 웨딩',
+        dueText: document.getElementById('formDueText').value.trim(),
+        category: document.getElementById('formCategory').value.trim() || '기타',
+        subCategory: document.getElementById('formSubCategory').value.trim(),
+        vendor: document.getElementById('formVendor').value.trim(),
+        type: Array.from(document.getElementsByName('itemType')).find(r => r.checked)?.value || '지출',
+        method: document.getElementById('formMethod').value,
+        deposit: Math.max(0, Number(document.getElementById('formDeposit').value) || 0),
+        interim: Math.max(0, Number(document.getElementById('formInterim').value) || 0),
+        balance: Math.max(0, Number(document.getElementById('formBalance').value) || 0),
+        total: Math.max(0, Number(document.getElementById('formTotal').value) || 0),
+        completed: document.getElementById('formCompleted').checked,
+        note: document.getElementById('formNote').value.trim(),
+        subTasks: modalSubTasks
+      };
+      if (editId) {
+        const idx = items.findIndex(i => i.id === editId);
+        if (idx !== -1) items[idx] = { ...items[idx], ...payload };
+        showToast(`'${payload.subCategory}' 수정 완료!`);
+      } else {
+        items.push({ id: 'w-' + Date.now(), ...payload });
+        showToast(`'${payload.subCategory}' 추가 완료!`);
+      }
+      saveState(); closeItemModal(); refreshAll();
+    }
+
+    // Confirm Modal
+    function openConfirmModal(action, targetId = null) {
+      if (action === 'delete') {
+        const item = items.find(i => i.id === targetId); if (!item) return;
+        document.getElementById('confirmTitle').textContent = '항목 삭제 확인';
+        document.getElementById('confirmMessage').textContent = `'${item.subCategory}' 항목을 삭제하시겠습니까?`;
+        document.getElementById('confirmActionBtn').textContent = '삭제';
+        pendingConfirmAction = () => { items = items.filter(i => i.id !== targetId); saveState(); refreshAll(); showToast('삭제되었습니다.'); };
+      } else {
+        document.getElementById('confirmTitle').textContent = '초기 데이터 복원';
+        document.getElementById('confirmMessage').textContent = '원본 웨딩 체크리스트로 되돌리시겠습니까?';
+        document.getElementById('confirmActionBtn').textContent = '초기화';
+        pendingConfirmAction = () => { items = JSON.parse(JSON.stringify(INITIAL_ITEMS)).map((i, idx) => normalizeItem(i, idx)); saveState(); resetFilters(); showToast('초기화되었습니다.'); };
+      }
+      document.getElementById('confirmActionBtn').onclick = () => { if (pendingConfirmAction) pendingConfirmAction(); closeConfirmModal(); };
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+    function closeConfirmModal() { document.getElementById('confirmModal').classList.add('hidden'); pendingConfirmAction = null; }
+
+    // Excel Import/Export for Wedding
+    function openExcelImportModal() {
+      parsedExcelRows = [];
+      document.getElementById('excelFileInput').value = '';
+      document.getElementById('excelFileNameLabel').textContent = '선택된 파일 없음';
+      document.getElementById('excelImportOptions').classList.add('hidden');
+      document.getElementById('applyExcelImportBtn').disabled = true;
+      document.getElementById('excelImportModal').classList.remove('hidden');
+    }
+    function closeExcelImportModal() { document.getElementById('excelImportModal').classList.add('hidden'); }
+    function handleExcelFileSelect(e) {
+      const file = e.target.files?.[0]; if (!file) return;
+      document.getElementById('excelFileNameLabel').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+          let hIdx = rows.findIndex(r => Array.isArray(r) && r.some(c => String(c).includes('대분류')) && r.some(c => String(c).includes('소분류')));
+          if (hIdx === -1) hIdx = 0;
+          const headers = rows[hIdx].map(h => String(h).replace(/\s+/g, ''));
+          const ci = k => headers.findIndex(h => h.includes(k));
+          const cCat = ci('대분류'), cSub = ci('소분류'), cVen = ci('업체'), cTyp = ci('구분'), cMtd = ci('결제방법'), cDep = ci('예약금'), cInt = ci('중도금'), cBal = ci('잔금'), cTot = ci('총액'), cCom = ci('완료'), cNot = ci('메모');
+          let lastCat = '기타'; const out = [];
+          for (let i = hIdx + 1; i < rows.length; i++) {
+            const r = rows[i]; if (!Array.isArray(r) || r.every(c => !String(c).trim())) continue;
+            const cat = (cCat >= 0 && String(r[cCat]).trim()) || lastCat;
+            const sub = cSub >= 0 ? String(r[cSub]).trim() : '';
+            if (!sub || cat === '합계' || sub === '합계') continue;
+            lastCat = cat;
+            const num = idx => idx >= 0 ? Math.max(0, Math.round(Number(String(r[idx]).replace(/[^0-9.-]/g, '')) || 0)) : 0;
+            const d = num(cDep), im = num(cInt), b = num(cBal);
+            out.push(normalizeItem({ category: cat, subCategory: sub, vendor: cVen >= 0 ? String(r[cVen]).trim() : '', type: (cTyp >= 0 && String(r[cTyp]).includes('수')) ? '수익' : '지출', method: cMtd >= 0 ? String(r[cMtd]).trim() : '', deposit: d, interim: im, balance: b, total: cTot >= 0 ? num(cTot) : d + im + b, completed: cCom >= 0 && ['TRUE', '완료', 'Y', 'O', '1'].includes(String(r[cCom]).trim().toUpperCase()), note: cNot >= 0 ? String(r[cNot]).trim() : '' }, i));
+          }
+          parsedExcelRows = out;
+          document.getElementById('excelPreviewText').textContent = `✓ 총 ${out.length}개 항목을 인식했습니다.`;
+          document.getElementById('excelImportOptions').classList.remove('hidden');
+          document.getElementById('applyExcelImportBtn').disabled = out.length === 0;
+        } catch (err) { showToast('엑셀 읽기 오류', 'error'); }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+    function applyExcelImport() {
+      if (!parsedExcelRows.length) return;
+      const mode = Array.from(document.getElementsByName('importMode')).find(r => r.checked)?.value || 'merge';
+      if (mode === 'replace') items = parsedExcelRows.map((i, idx) => normalizeItem(i, idx));
+      else parsedExcelRows.forEach((inc, idx) => {
+        const m = items.findIndex(e => e.category === inc.category && e.subCategory === inc.subCategory);
+        if (m !== -1) items[m] = { ...items[m], ...inc, subTasks: items[m].subTasks };
+        else items.push(normalizeItem(inc, idx));
+      });
+      saveState(); closeExcelImportModal(); refreshAll(); showToast('엑셀 데이터 반영 완료!');
+    }
+    function exportToExcel() {
+      const headers = ['준비단계', '목표시기', '대분류', '소분류', '업체', '구분', '결제방법', '예약금', '중도금', '잔금', '총액', '결제완료', '기타'];
+      const rows = items.map(i => [i.stage, i.dueText, i.category, i.subCategory, i.vendor, i.type, i.method, i.deposit, i.interim, i.balance, i.total, i.completed ? 'TRUE' : 'FALSE', i.note]);
+      const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, '웨딩체크리스트');
+      XLSX.writeFile(wb, `웨딩_준비_체크리스트_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      showToast('엑셀 파일이 저장되었습니다.');
+    }
+
+    // =========================================================================
+    // 6. SALARY TRACKER (2025 ~ 2026+)
+    // =========================================================================
+    function computeYearStats(year) {
+      const d = salaryData[year];
+      if (!d) return null;
+      let p1SalarySum = 0, p2SalarySum = 0, p1Count = 0, p2Count = 0, p1TaiSum = 0;
+      let peakVal = -1, peakMonth = -1;
+      const monthlyTotals = [];
+
+      for (let m = 0; m < 12; m++) {
+        const v1 = d.p1[m] !== null && d.p1[m] !== undefined ? Number(d.p1[m]) : 0;
+        const v2 = d.p2[m] !== null && d.p2[m] !== undefined ? Number(d.p2[m]) : 0;
+        const tai = Number((d.p1Bonus || [])[m]) || 0;
+        if (d.p1[m] !== null && d.p1[m] !== undefined && Number(d.p1[m]) > 0) p1Count++;
+        if (d.p2[m] !== null && d.p2[m] !== undefined && Number(d.p2[m]) > 0) p2Count++;
+        p1SalarySum += v1; p2SalarySum += v2; p1TaiSum += tai;
+        const mSum = v1 + v2 + tai;
+        monthlyTotals.push(mSum);
+        if (mSum > peakVal) { peakVal = mSum; peakMonth = m + 1; }
+      }
+
+      const p1OpiCash = Number(d.p1OpiCash) || 0;
+      const p1Opi2Price = Number(d.p1Opi2Price) || 0;
+      const p1Opi2Shares = Number(d.p1Opi2Shares) || 0;
+      const p1Opi2Stock = p1Opi2Price > 0 && p1Opi2Shares > 0 ? p1Opi2Price * p1Opi2Shares : (Number(d.p1Opi2Stock) || 0);
+      const p1YearEnd = p1OpiCash + p1Opi2Stock;
+      const p2YearEnd = Number(d.p2Bonus) || 0;
+      const totalYearEndBonus = p1YearEnd + p2YearEnd;
+
+      const p1Sum = p1SalarySum + p1TaiSum + p1YearEnd;
+      const p2Sum = p2SalarySum + p2YearEnd;
+      const combinedSum = p1Sum + p2Sum;
+
+      // 월급평균: 순수 월급 기준 (TAI, OPI, OPI2 제외) & 입력 개월 수 기준
+      const p1Avg = p1Count > 0 ? Math.round(p1SalarySum / p1Count) : 0;
+      const p2Avg = p2Count > 0 ? Math.round(p2SalarySum / p2Count) : 0;
+      const combinedAvg = p1Avg + p2Avg;
+
+      const prev = salaryData[year - 1];
+      let p1YoY = null, p2YoY = null, combinedYoY = null;
+      if (prev) {
+        const ps = computeYearStats(year - 1);
+        if (ps && ps.p1Sum > 0) p1YoY = ((p1Sum - ps.p1Sum) / ps.p1Sum) * 100;
+        if (ps && ps.p2Sum > 0) p2YoY = ((p2Sum - ps.p2Sum) / ps.p2Sum) * 100;
+        if (ps && ps.combinedSum > 0) combinedYoY = ((combinedSum - ps.combinedSum) / ps.combinedSum) * 100;
+      }
+
+      return {
+        p1SalarySum, p2SalarySum, p1Count, p2Count, p1TaiSum,
+        p1OpiCash, p1Opi2Price, p1Opi2Shares, p1Opi2Stock, p1YearEnd, p2YearEnd, totalYearEndBonus,
+        p1AllBonus: p1TaiSum + p1YearEnd, p2AllBonus: p2YearEnd, allBonusCombined: p1TaiSum + p1YearEnd + p2YearEnd,
+        p1Sum, p2Sum, combinedSum, p1Avg, p2Avg, combinedAvg,
+        monthlyTotals, peakVal, peakMonth, p1YoY, p2YoY, combinedYoY
+      };
+    }
+
+    function formatYoYBadge(pct, isDark = false) {
+      if (pct === null || isNaN(pct)) return { text: '기준 연도', cls: `text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isDark ? 'bg-white/15 text-stone-300' : 'bg-sand text-stone-500'}` };
+      const up = pct >= 0;
+      return {
+        text: `${up ? '▲' : '▼'} ${Math.abs(pct).toFixed(2)}%`,
+        cls: `text-[11px] font-bold px-2.5 py-0.5 rounded-full tabular-nums ${up ? (isDark ? 'bg-emerald-500/25 text-emerald-300' : 'bg-sage-50 text-sage-700') : (isDark ? 'bg-rose-500/25 text-rose-300' : 'bg-rose-50 text-rose-600')}`
+      };
+    }
+
+    function renderSalaryWorkspace() {
+      if (!salaryData || Object.keys(salaryData).length === 0) loadSalaryState();
+      const years = Object.keys(salaryData).map(Number).sort((a, b) => a - b);
+      if (!years.includes(selectedSalaryYear)) selectedSalaryYear = years[years.length - 1];
+      const yearData = salaryData[selectedSalaryYear];
+      const stats = computeYearStats(selectedSalaryYear);
+      if (!yearData || !stats) return;
+
+      // 1. Year Tabs
+      document.getElementById('salaryYearTabs').innerHTML = years.map(yr => `
+        <button type="button" onclick="selectedSalaryYear=${yr};renderSalaryWorkspace();" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer ${yr === selectedSalaryYear ? 'bg-stone-900 text-white border-stone-900 shadow-xs' : 'bg-ivory hover:bg-sand text-stone-700 border-champagne'}">${yr}년도</button>
+      `).join('');
+      const missingCount = yearData.p1.filter(v => v === null).length + yearData.p2.filter(v => v === null).length;
+      document.getElementById('salaryYearStatusBadge').textContent = missingCount > 0 ? `${selectedSalaryYear}년 · 미입력 ${missingCount}칸` : `${selectedSalaryYear}년 · 전체 입력 완료 ✓`;
+
+      // 2. KPI Cards
+      const p1Tag = stats.p1Count > 0 && stats.p1Count < 12 ? ` (${stats.p1Count}개월)` : '';
+      const p2Tag = stats.p2Count > 0 && stats.p2Count < 12 ? ` (${stats.p2Count}개월)` : '';
+
+      document.getElementById('salKpiCombinedTotal').textContent = `${formatNumber(stats.combinedSum)}원`;
+      document.getElementById('salKpiCombinedAvg').textContent = stats.allBonusCombined > 0
+        ? `월급평균 ${formatNumber(stats.combinedAvg)}원 · 성과급 ${formatManShort(stats.allBonusCombined)}`
+        : `월급평균 ${formatNumber(stats.combinedAvg)}원`;
+      const cb = formatYoYBadge(stats.combinedYoY, true);
+      document.getElementById('salKpiCombinedYoY').textContent = cb.text;
+      document.getElementById('salKpiCombinedYoY').className = cb.cls;
+
+      document.getElementById('salKpiP1Total').textContent = `${formatNumber(stats.p1Sum)}원`;
+      document.getElementById('salKpiP1Avg').textContent = stats.p1AllBonus > 0
+        ? `월급평균 ${formatNumber(stats.p1Avg)}원${p1Tag} · 성과급 ${formatManShort(stats.p1AllBonus)}`
+        : `월급평균 ${formatNumber(stats.p1Avg)}원${p1Tag}`;
+      const b1 = formatYoYBadge(stats.p1YoY, false);
+      document.getElementById('salKpiP1YoY').textContent = b1.text;
+      document.getElementById('salKpiP1YoY').className = b1.cls;
+
+      document.getElementById('salKpiP2Total').textContent = `${formatNumber(stats.p2Sum)}원`;
+      document.getElementById('salKpiP2Avg').textContent = `월급평균 ${formatNumber(stats.p2Avg)}원${p2Tag}`;
+      const b2 = formatYoYBadge(stats.p2YoY, false);
+      document.getElementById('salKpiP2YoY').textContent = b2.text;
+      document.getElementById('salKpiP2YoY').className = b2.cls;
+
+      const share1 = stats.combinedSum > 0 ? Math.round((stats.p1Sum / stats.combinedSum) * 100) : 50;
+      const share2 = 100 - share1;
+      document.getElementById('salShareP1').textContent = `성열 ${share1}%`;
+      document.getElementById('salShareP2').textContent = `정은 ${share2}%`;
+      document.getElementById('salShareBarP1').style.width = `${share1}%`;
+      document.getElementById('salShareBarP2').style.width = `${share2}%`;
+      document.getElementById('salPeakMonthBadge').textContent = stats.peakMonth > 0 ? `최고 ${stats.peakMonth}월` : '-';
+      const netWed = getNetWeddingExpense();
+      document.getElementById('salWeddingRatioText').textContent = stats.combinedSum > 0 && netWed > 0
+        ? `웨딩 실질 지출은 연 수입의 ${Math.round((netWed / stats.combinedSum) * 100)}%`
+        : '';
+
+      // 3. 12-Month Bar Chart + Independent Height 13th Vertical OPI Bar
+      document.getElementById('salaryChartTitle').textContent = `${selectedSalaryYear}년도 월별 급여 추이`;
+      const maxVal = Math.max(...stats.monthlyTotals, 1000000);
+      const opiTotal = stats.totalYearEndBonus;
+      const opiCashPct = opiTotal > 0 ? Math.round((stats.p1OpiCash / opiTotal) * 100) : 0;
+      const opiStockPct = opiTotal > 0 ? Math.round((stats.p1Opi2Stock / opiTotal) * 100) : 0;
+      const opiP2Pct = opiTotal > 0 ? Math.max(0, 100 - opiCashPct - opiStockPct) : 0;
+      const opiBarHeightPct = opiTotal > 0 ? 92 : 0;
+
+      document.getElementById('salaryChartContainer').innerHTML = `
+        <div class="min-w-[640px] grid grid-cols-13 gap-2 items-end h-56 px-2" style="grid-template-columns: repeat(12, minmax(0, 1fr)) 1.15fr;">
+          ${Array.from({ length: 12 }, (_, m) => {
+            const v1 = Number(yearData.p1[m]) || 0;
+            const v2 = Number(yearData.p2[m]) || 0;
+            const tai = Number((yearData.p1Bonus || [])[m]) || 0;
+            const sum = v1 + v2 + tai;
+            const hPct = Math.max(sum > 0 ? 7 : 0, Math.round((sum / maxVal) * 100));
+            const p1Pct = sum > 0 ? Math.round((v1 / sum) * 100) : 0;
+            const taiPct = sum > 0 && tai > 0 ? Math.max(5, Math.round((tai / sum) * 100)) : 0;
+            const p2Pct = sum > 0 ? Math.max(0, 100 - p1Pct - taiPct) : 0;
+            const hasMiss = yearData.p1[m] === null || yearData.p2[m] === null;
+            return `<div onclick="openSalaryEditModal(${selectedSalaryYear},${m + 1})" role="button" tabindex="0" class="group flex flex-col items-center justify-end h-full cursor-pointer" title="${m + 1}월 | 성열: ${formatNumber(v1)}원${tai > 0 ? ` (+TAI ${formatNumber(tai)}원)` : ''} / 정은: ${formatNumber(v2)}원">
+              <span class="text-[11px] font-extrabold tabular-nums mb-1.5 transition-transform duration-200 group-hover:-translate-y-0.5 ${sum > 0 ? 'text-zinc-700 group-hover:text-rose-600' : 'text-zinc-300'}">${sum > 0 ? formatManShort(sum) : '-'}</span>
+              <div class="w-full max-w-[42px] flex-1 flex items-end justify-center">
+                <div class="bar-3d w-full rounded-t-xl overflow-hidden flex flex-col-reverse transition-all duration-300 group-hover:-translate-y-1 ${sum === 0 ? 'bg-zinc-200 h-1.5' : ''}" style="${sum > 0 ? `height:${hPct}%; animation-delay:${m * 28}ms;` : ''}">
+                  ${v1 > 0 ? `<div class="w-full bg-gradient-to-t from-sky-600 to-sky-400" style="height:${p1Pct}%"></div>` : ''}
+                  ${v2 > 0 ? `<div class="w-full bg-gradient-to-t from-rose-600 to-rose-400" style="height:${p2Pct}%"></div>` : ''}
+                  ${tai > 0 ? `<div class="w-full bg-gradient-to-t from-amber-500 to-amber-300" style="height:${taiPct}%"></div>` : ''}
+                </div>
+              </div>
+              <div class="mt-2 flex flex-col items-center">
+                <span class="text-xs font-bold ${hasMiss ? 'text-amber-600' : 'text-zinc-700'}">${m + 1}월</span>
+                ${tai > 0 ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-0.5"></span>' : yearData.memos[m] ? '<span class="w-1.5 h-1.5 rounded-full bg-rose-500 mt-0.5"></span>' : hasMiss ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-0.5"></span>' : '<span class="w-1.5 h-1.5 mt-0.5"></span>'}
+              </div>
+            </div>`;
+          }).join('')}
+          <!-- 13th Vertical Bar: Year-End OPI / OPI2 (Normalized Height) -->
+          <div onclick="openBonusModal(${selectedSalaryYear})" role="button" tabindex="0" class="group flex flex-col items-center justify-end h-full cursor-pointer pl-2 border-l border-dashed border-amber-300" title="연말 성과급 | OPI(현금): ${formatNumber(stats.p1OpiCash)}원 / OPI2(자사주): ${formatNumber(stats.p1Opi2Stock)}원${stats.p1Opi2Shares > 0 ? ` (${formatNumber(stats.p1Opi2Shares)}주)` : ''} / 정은: ${formatNumber(stats.p2YearEnd)}원">
+            <span class="text-[11px] font-extrabold tabular-nums mb-1.5 transition-transform duration-200 group-hover:-translate-y-0.5 ${opiTotal > 0 ? 'text-amber-800 group-hover:text-amber-600' : 'text-amber-400'}">${opiTotal > 0 ? formatManShort(opiTotal) : '입력'}</span>
+            <div class="w-full max-w-[44px] flex-1 flex items-end justify-center">
+              <div class="bar-3d w-full rounded-t-xl overflow-hidden flex flex-col-reverse transition-all duration-300 group-hover:-translate-y-1 ${opiTotal === 0 ? 'bg-amber-100 border border-dashed border-amber-300 h-2' : ''}" style="${opiTotal > 0 ? `height:${opiBarHeightPct}%; animation-delay:360ms;` : ''}">
+                ${stats.p1OpiCash > 0 ? `<div class="w-full bg-gradient-to-t from-amber-500 to-amber-300" style="height:${opiCashPct}%"></div>` : ''}
+                ${stats.p1Opi2Stock > 0 ? `<div class="w-full bg-gradient-to-t from-indigo-600 to-indigo-400" style="height:${opiStockPct}%"></div>` : ''}
+                ${stats.p2YearEnd > 0 ? `<div class="w-full bg-gradient-to-t from-rose-500 to-rose-400" style="height:${opiP2Pct}%"></div>` : ''}
+              </div>
+            </div>
+            <div class="mt-2 flex flex-col items-center">
+              <span class="text-xs font-extrabold text-amber-800">OPI</span>
+              <span class="w-1.5 h-1.5 mt-0.5"></span>
+            </div>
+          </div>
+        </div>`;
+
+      // 4. Matrix Table (Desktop)
+      document.getElementById('salaryTableTitle').textContent = `${selectedSalaryYear}년도 월별 상세 표`;
+      document.getElementById('salaryMatrixHead').innerHTML = `
+        <tr>
+          <th class="py-3.5 px-3.5 text-left font-extrabold sticky left-0 bg-zinc-100 z-10 min-w-[100px]">구분</th>
+          ${Array.from({ length: 12 }, (_, m) => {
+            const hm = Boolean(yearData.memos[m]);
+            return `<th onclick="openSalaryEditModal(${selectedSalaryYear},${m + 1})" class="py-3.5 px-2 font-bold cursor-pointer hover:bg-zinc-200/70 transition min-w-[76px]">
+              <span class="inline-flex items-center justify-end gap-1">${m + 1}월${hm ? '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>' : ''}</span>
+            </th>`;
+          }).join('')}
+          <th onclick="openBonusModal(${selectedSalaryYear})" class="py-3.5 px-2.5 font-extrabold bg-amber-50/90 text-amber-900 hover:bg-amber-100 cursor-pointer border-l border-zinc-200 min-w-[92px]">🎁 연말 OPI</th>
+          <th class="py-3.5 px-3.5 font-extrabold bg-zinc-100 text-zinc-900 border-l border-zinc-200 min-w-[96px]">합계</th>
+          <th class="py-3.5 px-3.5 font-extrabold bg-zinc-100 text-zinc-700 min-w-[88px]">월급평균</th>
+        </tr>`;
+
+      const renderCell = (val, tai, m) => {
+        if (val === null || val === undefined) return `<td onclick="openSalaryEditModal(${selectedSalaryYear},${m + 1})" class="py-3 px-2 cursor-pointer hover:bg-rose-50"><span class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-dashed border-amber-300 px-2 py-0.5 rounded-lg">입력</span></td>`;
+        return `<td onclick="openSalaryEditModal(${selectedSalaryYear},${m + 1})" class="py-3 px-2 tabular-nums cursor-pointer hover:bg-ivory transition text-stone-700">
+          <div>${formatNumber(val)}</div>
+          ${tai > 0 ? `<div class="text-[10px] font-bold text-amber-700 mt-0.5">+TAI ${formatManShort(tai)}</div>` : ''}
+        </td>`;
+      };
+
+      document.getElementById('salaryMatrixBody').innerHTML = `
+        <tr class="hover:bg-sky-50/20">
+          <td class="py-3 px-3.5 text-left font-extrabold text-sky-900 sticky left-0 bg-white z-10 border-r border-sand">성열(21일)</td>
+          ${yearData.p1.map((v, m) => renderCell(v, Number((yearData.p1Bonus || [])[m]) || 0, m)).join('')}
+          <td onclick="openBonusModal(${selectedSalaryYear})" class="py-3 px-2.5 tabular-nums cursor-pointer bg-amber-50/40 hover:bg-amber-100/60 border-l border-sand">
+            ${stats.p1YearEnd > 0 ? `<div class="font-bold text-amber-900">${formatNumber(stats.p1YearEnd)}</div>${stats.p1Opi2Stock > 0 ? `<div class="text-[10px] font-bold text-indigo-700">주 ${formatManShort(stats.p1Opi2Stock)}</div>` : ''}` : '<span class="text-[11px] text-amber-700 font-semibold">입력</span>'}
+          </td>
+          <td class="py-3 px-3.5 font-extrabold tabular-nums text-stone-900 bg-ivory/60 border-l border-sand">${formatNumber(stats.p1Sum)}</td>
+          <td class="py-3 px-3.5 tabular-nums text-stone-600 bg-ivory/60">${formatNumber(stats.p1Avg)}</td>
+        </tr>
+        <tr class="hover:bg-rose-50/20">
+          <td class="py-3 px-3.5 text-left font-extrabold text-rose-900 sticky left-0 bg-white z-10 border-r border-sand">정은(25일)</td>
+          ${yearData.p2.map((v, m) => renderCell(v, 0, m)).join('')}
+          <td onclick="openBonusModal(${selectedSalaryYear})" class="py-3 px-2.5 tabular-nums cursor-pointer bg-amber-50/40 hover:bg-amber-100/60 border-l border-sand">
+            ${stats.p2YearEnd > 0 ? `<span class="font-bold text-amber-900">${formatNumber(stats.p2YearEnd)}</span>` : '<span class="text-stone-300">-</span>'}
+          </td>
+          <td class="py-3 px-3.5 font-extrabold tabular-nums text-stone-900 bg-ivory/60 border-l border-sand">${formatNumber(stats.p2Sum)}</td>
+          <td class="py-3 px-3.5 tabular-nums text-stone-600 bg-ivory/60">${formatNumber(stats.p2Avg)}</td>
+        </tr>
+        <tr class="bg-sand/50 font-extrabold">
+          <td class="py-3.5 px-3.5 text-left text-stone-900 sticky left-0 bg-sand/90 z-10 border-r border-champagne">합계</td>
+          ${stats.monthlyTotals.map((t, m) => `<td onclick="openSalaryEditModal(${selectedSalaryYear},${m + 1})" class="py-3.5 px-2 tabular-nums text-stone-900 cursor-pointer hover:bg-champagne/50">${formatNumber(t)}</td>`).join('')}
+          <td onclick="openBonusModal(${selectedSalaryYear})" class="py-3.5 px-2.5 tabular-nums text-amber-900 bg-amber-100/60 border-l border-champagne cursor-pointer">${stats.totalYearEndBonus > 0 ? formatNumber(stats.totalYearEndBonus) : '-'}</td>
+          <td class="py-3.5 px-3.5 tabular-nums text-rose-700 border-l border-champagne">${formatNumber(stats.combinedSum)}</td>
+          <td class="py-3.5 px-3.5 tabular-nums text-stone-800">${formatNumber(stats.combinedAvg)}</td>
+        </tr>`;
+
+      // Mobile Cards
+      document.getElementById('salaryMobileList').innerHTML = Array.from({ length: 12 }, (_, m) => {
+        const v1 = yearData.p1[m], v2 = yearData.p2[m], tai = Number((yearData.p1Bonus || [])[m]) || 0;
+        const tot = (Number(v1) || 0) + (Number(v2) || 0) + tai;
+        return `<div onclick="openSalaryEditModal(${selectedSalaryYear},${m + 1})" class="p-4 flex items-center justify-between gap-3 hover:bg-ivory/70 cursor-pointer">
+          <div>
+            <div class="text-sm font-extrabold text-stone-900">${m + 1}월 ${tai > 0 ? `<span class="text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded ml-1">+TAI ${formatManShort(tai)}</span>` : ''}</div>
+            <div class="text-[11px] text-stone-500 mt-1 tabular-nums">성열: ${v1 !== null ? formatNumber(v1) : '미입력'} · 정은: ${v2 !== null ? formatNumber(v2) : '미입력'}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-sm font-extrabold tabular-nums text-stone-900">${formatNumber(tot)}원</div>
+            <div class="text-[10px] text-stone-400">수정 ›</div>
+          </div>
+        </div>`;
+      }).join('');
+
+      // 5. YoY Table
+      let grandP1 = 0, grandP2 = 0, grandComb = 0;
+      const yoyRows = years.map(yr => {
+        const s = computeYearStats(yr);
+        grandP1 += s.p1Sum; grandP2 += s.p2Sum; grandComb += s.combinedSum;
+        const f = p => p === null ? '<span class="text-stone-300">-</span>' : `<span class="font-bold tabular-nums ${p >= 0 ? 'text-sage-600' : 'text-rose-600'}">${p >= 0 ? '+' : ''}${p.toFixed(2)}%</span>`;
+        return `<tr class="hover:bg-ivory/70 ${yr === selectedSalaryYear ? 'bg-rose-50/30' : ''}">
+          <td class="py-3.5 px-4 text-left font-extrabold text-stone-900">${yr}년도</td>
+          <td class="py-3.5 px-3 tabular-nums"><div class="font-bold">${formatNumber(s.p1Sum)}원</div><div class="text-[11px] text-stone-400">${formatNumber(s.p1Avg)}원</div></td>
+          <td class="py-3.5 px-3">${f(s.p1YoY)}</td>
+          <td class="py-3.5 px-3 tabular-nums"><div class="font-bold">${formatNumber(s.p2Sum)}원</div><div class="text-[11px] text-stone-400">${formatNumber(s.p2Avg)}원</div></td>
+          <td class="py-3.5 px-3">${f(s.p2YoY)}</td>
+          <td class="py-3.5 px-4 tabular-nums"><div class="font-extrabold text-rose-700">${formatNumber(s.combinedSum)}원</div><div class="text-[11px] text-stone-400">${formatNumber(s.combinedAvg)}원</div></td>
+          <td class="py-3.5 px-4">${f(s.combinedYoY)}</td>
+        </tr>`;
+      }).join('');
+      document.getElementById('salaryYoYBody').innerHTML = yoyRows + `
+        <tr class="bg-stone-900 text-white font-extrabold">
+          <td class="py-3.5 px-4 text-left">누적 합계</td>
+          <td class="py-3.5 px-3 tabular-nums">${formatNumber(grandP1)}원</td>
+          <td class="py-3.5 px-3 text-stone-400">-</td>
+          <td class="py-3.5 px-3 tabular-nums">${formatNumber(grandP2)}원</td>
+          <td class="py-3.5 px-3 text-stone-400">-</td>
+          <td class="py-3.5 px-4 tabular-nums text-rose-300">${formatNumber(grandComb)}원</td>
+          <td class="py-3.5 px-4 text-stone-400">-</td>
+        </tr>`;
+    }
+
+    // Salary Edit Modal
+    function openSalaryEditModal(year, month) {
+      const yrs = Object.keys(salaryData).map(Number).sort((a, b) => a - b);
+      document.getElementById('salFormYear').innerHTML = yrs.map(y => `<option value="${y}">${y}년</option>`).join('');
+      document.getElementById('salFormYear').value = year;
+      document.getElementById('salFormMonth').value = month;
+      syncSalaryModalFields();
+      document.getElementById('salaryEditModal').classList.remove('hidden');
+    }
+    function closeSalaryEditModal() { document.getElementById('salaryEditModal').classList.add('hidden'); }
+    function syncSalaryModalFields() {
+      const yr = Number(document.getElementById('salFormYear').value);
+      const m = Number(document.getElementById('salFormMonth').value);
+      const yd = salaryData[yr]; if (!yd) return;
+      document.getElementById('salaryEditModalTitle').textContent = `${yr}년 ${m}월 급여 입력`;
+      document.getElementById('salFormP1').value = yd.p1[m - 1] !== null ? yd.p1[m - 1] : '';
+      document.getElementById('salFormP2').value = yd.p2[m - 1] !== null ? yd.p2[m - 1] : '';
+      document.getElementById('salFormMemo').value = yd.memos[m - 1] || '';
+
+      const isTaiMonth = m === 7 || m === 12;
+      const taiSec = document.getElementById('salTaiSection');
+      if (taiSec) {
+        taiSec.classList.toggle('hidden', !isTaiMonth);
+        if (isTaiMonth) {
+          document.getElementById('salFormP1BonusLabel').textContent = m === 7 ? '상반기(7월) TAI 성과급' : '하반기(12월) TAI 성과급';
+          document.getElementById('salFormP1Bonus').value = (yd.p1Bonus || [])[m - 1] || '';
+        } else {
+          document.getElementById('salFormP1Bonus').value = '';
+        }
+      }
+      updateSalaryModalHints();
+    }
+    function updateSalaryModalHints() {
+      const v1 = Number(document.getElementById('salFormP1').value) || 0;
+      const v2 = Number(document.getElementById('salFormP2').value) || 0;
+      const tai = Number(document.getElementById('salFormP1Bonus').value) || 0;
+      document.getElementById('salHintP1').textContent = formatKoreanUnit(v1);
+      document.getElementById('salHintP2').textContent = formatKoreanUnit(v2);
+      document.getElementById('salHintP1Bonus').textContent = formatKoreanUnit(tai);
+      document.getElementById('salFormSumPreview').textContent = `${formatNumber(v1 + v2 + tai)}원`;
+    }
+    function handleSaveSalaryMonth(e) {
+      e.preventDefault();
+      const yr = Number(document.getElementById('salFormYear').value);
+      const m = Number(document.getElementById('salFormMonth').value);
+      const yd = salaryData[yr]; if (!yd) return;
+      const r1 = document.getElementById('salFormP1').value.trim();
+      const r2 = document.getElementById('salFormP2').value.trim();
+      yd.p1[m - 1] = r1 === '' ? null : Math.max(0, Math.round(Number(r1) || 0));
+      yd.p2[m - 1] = r2 === '' ? null : Math.max(0, Math.round(Number(r2) || 0));
+      if (!Array.isArray(yd.p1Bonus)) yd.p1Bonus = Array(12).fill(0);
+      if (m === 7 || m === 12) {
+        const bt = document.getElementById('salFormP1Bonus').value.trim();
+        yd.p1Bonus[m - 1] = bt === '' ? 0 : Math.max(0, Math.round(Number(bt) || 0));
+      }
+      yd.memos[m - 1] = document.getElementById('salFormMemo').value.trim();
+      selectedSalaryYear = yr;
+      saveSalaryState(); closeSalaryEditModal(); renderSalaryWorkspace();
+      showToast(`${yr}년 ${m}월 급여가 저장되었습니다.`);
+    }
+
+    // Bonus Modal (OPI Cash + OPI2 Stock Price × Shares)
+    function openBonusModal(year) {
+      const yd = salaryData[year]; if (!yd) return;
+      document.getElementById('bonusFormYear').value = year;
+      document.getElementById('bonusModalTitle').textContent = `${year}년도 연말 성과급 (OPI · OPI2)`;
+      document.getElementById('bonusFormP1Opi').value = yd.p1OpiCash || '';
+      document.getElementById('bonusFormP1Opi2Price').value = yd.p1Opi2Price || '';
+      document.getElementById('bonusFormP1Opi2Shares').value = yd.p1Opi2Shares || '';
+      document.getElementById('bonusFormP2').value = yd.p2Bonus || '';
+      document.getElementById('bonusFormMemo').value = yd.bonusMemo || '';
+      updateBonusModalHints();
+      document.getElementById('bonusModal').classList.remove('hidden');
+    }
+    function closeBonusModal() { document.getElementById('bonusModal').classList.add('hidden'); }
+    function updateBonusModalHints() {
+      const opi = Math.max(0, Math.round(Number(document.getElementById('bonusFormP1Opi').value) || 0));
+      const price = Math.max(0, Math.round(Number(document.getElementById('bonusFormP1Opi2Price').value) || 0));
+      const shares = Math.max(0, Number(document.getElementById('bonusFormP1Opi2Shares').value) || 0);
+      const stockTotal = Math.round(price * shares);
+      const p2 = Math.max(0, Math.round(Number(document.getElementById('bonusFormP2').value) || 0));
+      document.getElementById('bonusHintP1Opi').textContent = formatKoreanUnit(opi);
+      document.getElementById('bonusHintP2').textContent = formatKoreanUnit(p2);
+      document.getElementById('bonusOpi2Formula').textContent = price > 0 && shares > 0 ? `${formatNumber(price)}원 × ${formatNumber(shares)}주` : '단가 × 수량';
+      document.getElementById('bonusOpi2TotalText').textContent = `${formatNumber(stockTotal)}원`;
+      document.getElementById('bonusTotalPreview').textContent = `${formatNumber(opi + stockTotal + p2)}원`;
+    }
+    function handleSaveBonus(e) {
+      e.preventDefault();
+      const yr = Number(document.getElementById('bonusFormYear').value);
+      const yd = salaryData[yr]; if (!yd) return;
+      const opi = Math.max(0, Math.round(Number(document.getElementById('bonusFormP1Opi').value) || 0));
+      const price = Math.max(0, Math.round(Number(document.getElementById('bonusFormP1Opi2Price').value) || 0));
+      const shares = Math.max(0, Number(document.getElementById('bonusFormP1Opi2Shares').value) || 0);
+      const p2 = Math.max(0, Math.round(Number(document.getElementById('bonusFormP2').value) || 0));
+      yd.p1OpiCash = opi;
+      yd.p1Opi2Price = price;
+      yd.p1Opi2Shares = shares;
+      yd.p1Opi2Stock = Math.round(price * shares);
+      yd.p2Bonus = p2;
+      yd.bonusMemo = document.getElementById('bonusFormMemo').value.trim();
+      saveSalaryState(); closeBonusModal(); renderSalaryWorkspace();
+      showToast(`${yr}년도 연말 성과급이 저장되었습니다.`);
+    }
+
+    // Add Year Modal
+    function openAddYearModal() {
+      const yrs = Object.keys(salaryData).map(Number);
+      document.getElementById('newYearInput').value = Math.max(...yrs) + 1;
+      document.getElementById('addYearModal').classList.remove('hidden');
+    }
+    function closeAddYearModal() { document.getElementById('addYearModal').classList.add('hidden'); }
+    function confirmAddYear() {
+      const yr = Number(document.getElementById('newYearInput').value);
+      if (!yr || yr < 2000 || yr > 2100) return showToast('올바른 연도를 입력해 주세요.', 'error');
+      if (salaryData[yr]) return showToast(`${yr}년은 이미 존재합니다.`, 'error');
+      salaryData[yr] = normalizeYearObj({});
+      selectedSalaryYear = yr;
+      saveSalaryState(); closeAddYearModal(); renderSalaryWorkspace();
+      showToast(`${yr}년도 시트가 추가되었습니다.`);
+    }
+
+    function exportSalaryToExcel() {
+      const rows = [];
+      Object.keys(salaryData).map(Number).sort((a, b) => a - b).forEach(yr => {
+        const yd = salaryData[yr]; const s = computeYearStats(yr);
+        rows.push([`${yr}년도`, '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월', 'OPI(현금)', 'OPI2(자사주)', '합계', '월급평균', '증감률']);
+        rows.push(['성열(21일)', ...yd.p1.map((v, m) => (Number(v) || 0) + (Number((yd.p1Bonus || [])[m]) || 0)), s.p1OpiCash, s.p1Opi2Stock, s.p1Sum, s.p1Avg, s.p1YoY !== null ? `${s.p1YoY.toFixed(2)}%` : '-']);
+        rows.push(['정은(25일)', ...yd.p2.map(v => v ?? ''), s.p2YearEnd, 0, s.p2Sum, s.p2Avg, s.p2YoY !== null ? `${s.p2YoY.toFixed(2)}%` : '-']);
+        rows.push(['계', ...s.monthlyTotals, s.p1OpiCash + s.p2YearEnd, s.p1Opi2Stock, s.combinedSum, s.combinedAvg, s.combinedYoY !== null ? `${s.combinedYoY.toFixed(2)}%` : '-']);
+        rows.push([]);
+      });
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, '월급기록장');
+      XLSX.writeFile(wb, `성열_정은_월급기록_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      showToast('월급 기록 엑셀 파일이 저장되었습니다.');
+    }
+
+    // =========================================================================
+    // 7. TOAST & INIT
+    // =========================================================================
+    function showToast(msg, type = 'success') {
+      const c = document.getElementById('toastContainer');
+      const t = document.createElement('div');
+      t.className = `${type === 'error' ? 'bg-rose-600' : 'bg-stone-900'} text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 animate-fade-in`;
+      t.innerHTML = `<span class="text-rose-300">♥</span><span>${escapeHTML(msg)}</span>`;
+      c.appendChild(t);
+      setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 250); }, 2500);
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      loadSalaryState();
+      initWeddingDate();
+      await Promise.all([loadState(), loadSalaryFromSheet()]);
+      refreshAll();
+      if (activeWorkspace === 'salary') renderSalaryWorkspace();
+      document.getElementById('searchInput').addEventListener('input', e => {
+        document.getElementById('clearSearchBtn').classList.toggle('hidden', !e.target.value.trim());
+        renderList();
+      });
+      document.getElementById('statusFilter').addEventListener('change', renderList);
+      document.getElementById('typeFilter').addEventListener('change', renderList);
+      document.getElementById('methodFilter').addEventListener('change', renderList);
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeSummaryDetailModal(); closeItemModal(); closeConfirmModal();
+          closeExcelImportModal(); closeSalaryEditModal(); closeBonusModal(); closeAddYearModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
